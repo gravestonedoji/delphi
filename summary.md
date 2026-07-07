@@ -1,7 +1,7 @@
 # Delphi + Pythia — Canonical Project Summary
 
 *This is the authoritative handoff document. It supersedes any earlier summary.
-Last updated mid-paired-race (see §8). Two sibling projects:*
+Last updated 2026-07-07. Two sibling projects:*
 - **Delphi** (this repo) — the synthetic **wind tunnel**.
 - **Pythia** (a private sibling repo) — the live real-ETF **test flight**.
 
@@ -84,9 +84,13 @@ Everything in `delphi/config.py` (`DEFAULT_CONFIG`), reproducible from `seed`.
 
 OpenRouter, model = config field. Cost only on forecaster + reflection calls;
 everything else (generator, gate, HMM, report, viz, kelly) is local/free.
-Current default subject: `deepseek/deepseek-v4-flash` ($0.098/$0.197 per M tok,
-~$0.35 per 400-call run — 6× cheaper than V4 Pro). Base URL is OpenRouter; can
-point at a local 5090 endpoint (Ollama/vLLM) with a base-URL change.
+Standard wind-tunnel subject: `deepseek/deepseek-v4-flash` ($0.098/$0.197 per
+M tok, ~$0.35 per 400-call run — 6× cheaper than V4 Pro), always passed
+explicitly (runners / web composer / `cli run --model`). Note the code-level
+fallback `DEFAULT_CONFIG.model` in `config.py` still reads
+`deepseek/deepseek-v4-pro`, so a bare `cli run` with no `--model` uses V4 Pro.
+Base URL is OpenRouter; can point at a local 5090 endpoint (Ollama/vLLM) with
+a base-URL change.
 
 ---
 
@@ -228,33 +232,46 @@ ignorance; all of its value is unlocked by correction layers.
 
 ---
 
-## 9. Pythia (the live test flight) — current state
+## 9. Pythia (the live test flight) — current state (synced 2026-07-07)
 
-Autonomous daily self-grading forecaster on liquid ETFs. Live since 2026-06-01,
-Claude Opus as the subject, 5-day horizon, probabilities logged BEFORE outcomes,
-graded on real raw closes via trading-calendar math. Hard compliance wall: NO
-autonomous real-money execution ever (forecast + paper + grade only).
+**Pythia's own `summary.md` (private sibling repo) is canonical for Pythia
+state; this is the cross-project sketch.** Autonomous daily self-grading
+forecaster on 30 liquid ETFs (broad US, sector SPDRs, industries, intl,
+bonds/credit, commodities, crypto). Live since 2026-06-01, Claude Opus as the
+subject (since 2026-07-07 served through the user's Claude Code subscription
+login — `+via:claude-code` stamped per row; ~$35/mo metered → $0 marginal),
+5-day horizon, probabilities logged BEFORE outcomes, graded on real raw
+closes via trading-calendar math. Hard compliance wall: NO autonomous
+real-money execution ever (forecast + paper + grade only). 238 offline tests.
 
-Recent backports from Delphi:
-- **HMM quant bar** (`pythia/hmm_baseline.py`) added as the 4th baseline,
-  point-in-time, backfilled onto all existing claims. The deploy gate is now
-  "beat the quant bar," not "beat a coin."
-- **Watchlist 11 → 30 tickers** (broad US, 8 sector SPDRs, industries, intl,
-  bonds/credit, commodities, crypto) → ~3× evidence/week (breadth is the binding
-  constraint on time-to-significance). Conservative drift priors (single-country
-  EM + dividend-heavy funds get neutral prior on raw-close claims).
-- 60 tests pass. First leaderboard (33 resolved, all from ONE selloff week ≈ 2-3
-  effective data points — not yet meaningful): Pythia 0.2523, coin 0.2500, drift
-  0.289, HMM 0.300, momentum 0.306. The HMM leaned bullish into a crash week; n
-  far too small to conclude anything.
+Ten forecaster columns on every claim — the Delphi-validated correction stack
+(§8) runs as measured arms on identical claims:
+- `pythia` (raw Opus, the permanent control), `pythia_coached` (distilled
+  lessons, sha-audited), `pythia_macro` (point-in-time FRED macro, live
+  2026-06-22 — the LLM's first plausible-edge test vs pure price models),
+  `pythia_iso` / `pythia_coached_iso` (PAV remaps, auto-on at 150 resolved
+  per Delphi's small-n isotonic finding), coin_flip / drift / naive_momentum,
+  `hmm_filter` (the QUANT BAR — deploy gate #1), `kalshi` (the MARKET BAR,
+  live order-book implied P(up) on mapped tickers — deploy gate #2).
+- The §18 EM-truncation bug was audited + fixed on Pythia's side 2026-06-12
+  (see §18), plus fit-health monitoring: every EM fit recorded and
+  stability-checked against the previous fit; taints logged-never-dropped.
+- Since 2026-07-07: a simulated-options paper book (P&L is where
+  overconfidence becomes visible; entry-honesty gates, settle-at-intrinsic,
+  read-time Kelly ladder — no broker, the wall stands), a high-conviction
+  alert digest whose alert rule is itself logged and gradeable, and a
+  local-only aggregates-only dashboard (`pythia publish`; going public is an
+  open owner call).
 
-**Roadmap to live real-money (gated, not scheduled):** ~now→month3 accumulate +
-pre-qualify in Delphi; ~month3-6 forward record clears the quant bar or not +
-calibration layer on + paper sizing; ~month6+ IF gates pass, manual small real
-positions on surfaced high-conviction calls. Breadth (30 tickers) → ~1,400 graded
-forecasts in 6 months ≈ enough to tell edge from luck. Likely the first deployable
-is the HMM, not the LLM, with the LLM entering where it has an edge a price model
-can't: reading the world (news/filings/Fed) — testable only on post-cutoff data.
+**Roadmap (gated, not scheduled):** accumulate now (~30 graded claims per
+trading day at maturity; record still far too small to rank — claims within a
+day are correlated). First honest leaderboard read ~month 3 (≈ September
+2026); month 3-6 the deploy-grade questions in order: beat `hmm_filter`? beat
+`kalshi` on the matched subset?; month 6+ IF gates pass, manual small
+human-placed positions only. Expectation set by Delphi: the first deployable
+is likely the HMM, not the LLM — the LLM enters where a price model can't go:
+reading the world (macro arm live; news-reading arm is next) — testable only
+on post-cutoff data.
 
 ---
 
@@ -523,5 +540,8 @@ Follow-through on §17's finding. Measured first, then fixed, then regraded —
   directionally safe (anchoring is about the LLM following ANY crowd), but
   don't reuse their absolute capture numbers.
 - Tests 25/25 incl. the gate, run against the retrained cache. Pythia's
-  `hmm_baseline.py` is separate code — check it for the same truncation bug
-  before trusting its quant bar.
+  `hmm_baseline.py` is separate code — checked for the same truncation bug
+  on Pythia's side the same day (its summary §10): 28/30 watchlist fits WERE
+  truncated at iters=40, but the case was mild — bar values barely moved
+  (max |ΔP(up)| 0.028, 0/30 ≥ 0.05) — its EM cap is now 1000, changeover
+  stamped per row, nothing logged rewritten.

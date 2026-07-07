@@ -1,7 +1,9 @@
 # Delphi
 
-A **synthetic calibration harness**. Delphi is a NEW project — not a fork of Pythia. It reuses
-only three pure scoring primitives (`brier_score`, `compute_outcome`, `is_hit`) and nothing else.
+A **synthetic calibration harness**. Delphi is a NEW project — not a fork of Pythia (its private
+sibling: a live real-ETF forward-testing forecaster). It reuses only three pure scoring primitives
+(`brier_score`, `compute_outcome`, `is_hit`) and nothing else. Full project state, experiments,
+and findings live in [`summary.md`](summary.md).
 
 ## Why it exists
 
@@ -32,7 +34,13 @@ copy of Pythia — the wrong project.
 - [x] Forecaster (`delphi/forecaster.py`)
 - [x] Model wiring (OpenRouter, concurrent)
 - [x] Baselines + grading/report (`delphi/baselines.py`, `delphi/report.py`)
-- [x] CLI (`delphi/cli.py`): `selftest` / `generate` / `run` / `report`
+- [x] HMM baselines (`delphi/hmm.py`): OracleFilter (the Bayes ceiling) + FittedHMM (the quant bar)
+- [x] Isotonic calibration + Kelly betting report (`delphi/calibrate.py`, `delphi/kelly.py`)
+- [x] Features, self-review, world viz (`delphi/features.py`, `delphi/reflect.py`, `delphi/viz.py`)
+- [x] World v2: opt-in semi-Markov aging regimes (`AGING_CONFIG`), answer key still closed-form
+- [x] CLI (`delphi/cli.py`): `selftest` / `generate` / `run` / `report` / `reflect` / `salvage` / `viz`
+- [x] Self-serve resumable runners (`run_showdown.py` etc.) + terminal dashboard (`dashboard.py`)
+- [x] Web dashboard (`webapp/`, `delphi_web.bat`)
 
 ## The web dashboard (no terminal needed)
 
@@ -49,8 +57,8 @@ Double-click **`delphi_web.bat`**. It opens http://127.0.0.1:8400 in your browse
   side-by-side compares, with plain-English explanations of every metric.
 
 The answer-key self-test gate runs before every launch — no LLM is called unless it passes.
-First start only: the .bat installs two Python packages and builds the interface (needs
-Node.js from nodejs.org installed once).
+First start only: the .bat installs the Python web dependencies (fastapi/uvicorn/httpx) and
+builds the interface (needs Node.js from nodejs.org installed once).
 
 ## Setup
 
@@ -76,5 +84,7 @@ python -m tests.test_answer_key   # 1M-step simulation vs. closed-form p_true, p
 ## Config
 
 Every dial lives in `delphi/config.py` (`DEFAULT_CONFIG`): regimes (`mu`, `sigma`, `lambda_`),
-the transition matrix `T`, global jump size (`jump_mu`, `jump_sigma`), `tie_rule`, `window`,
-`prompt_mode`, `model`, `max_steps`, `path_length`, `seed`.
+the `transition_matrix`, global jump size (`jump_mu`, `jump_sigma`), `tie_rule`, `window`,
+`prompt_mode`, `model`, `max_steps`, `path_length`, `seed`, `reasoning_effort`.
+`AGING_CONFIG` is the opt-in world v2: semi-Markov regime dwell times (per-regime exit hazard
+rising with age, saturating so the answer key stays exact), mean dwells matched to v1.
