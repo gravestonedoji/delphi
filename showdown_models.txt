@@ -1,0 +1,14 @@
+# Showdown contenders - one OpenRouter model id per line. '#' = comment.
+# Verify any edit with:  python run_showdown.py --models showdown_models.txt --validate
+
+deepseek/deepseek-v4-flash                 # incumbent (reasoning, cheap)
+anthropic/claude-haiku-4.5                 # literature's best-calibrated model
+deepseek/deepseek-v3.2                     # non-reasoning contrast, same lab
+moonshotai/kimi-k2-0905                    # known-overconfident NEGATIVE CONTROL
+meta-llama/llama-3.3-70b-instruct:free     # free tier
+
+# alternates / future:
+# deepseek/deepseek-v4-pro                 # the original subject (6x dearer)
+# moonshotai/kimi-k2.6                     # newest Kimi
+# google/gemma-3-27b-it                    # small open model
+qwen/qwen3.7-plus

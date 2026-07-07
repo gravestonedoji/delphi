@@ -1,0 +1,65 @@
+{
+  "started_at": 1781231564.4764266,
+  "tag": "web-test",
+  "name": "Test",
+  "spec": {
+    "name": "Test",
+    "world": "v1",
+    "models": [
+      "nvidia/nemotron-3-ultra-550b-a55b:free"
+    ],
+    "preprompts": [
+      "v1-default"
+    ],
+    "seeds": [
+      50000,
+      50100,
+      50200
+    ],
+    "steps_per_seed": 100,
+    "stratify": true,
+    "window": 120,
+    "path_length": 4000,
+    "workers": 8,
+    "reasoning_effort": "",
+    "tag": "web-test"
+  },
+  "units": [
+    {
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free + v1-default",
+      "model_id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "preprompt": "v1-default",
+      "seed": 50000,
+      "checkpoint": "runs\\web-test_nvidia_nemotron-3-ultra-550b-a55b_free__v1-default_s50000.jsonl",
+      "expected": 100,
+      "done": 100
+    },
+    {
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free + v1-default",
+      "model_id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "preprompt": "v1-default",
+      "seed": 50100,
+      "checkpoint": "runs\\web-test_nvidia_nemotron-3-ultra-550b-a55b_free__v1-default_s50100.jsonl",
+      "expected": 100,
+      "done": 100
+    },
+    {
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free + v1-default",
+      "model_id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "preprompt": "v1-default",
+      "seed": 50200,
+      "checkpoint": "runs\\web-test_nvidia_nemotron-3-ultra-550b-a55b_free__v1-default_s50200.jsonl",
+      "expected": 100,
+      "done": 100
+    }
+  ],
+  "updated_at": 1781231745.7675471,
+  "pid": 6460,
+  "gate": {
+    "world": "v1",
+    "passed": true,
+    "seconds": 0.2
+  },
+  "current": null,
+  "finished_at": 1781231745.7675471
+}

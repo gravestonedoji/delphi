@@ -1,0 +1,160 @@
+{
+  "config": {
+    "regimes": [
+      {
+        "name": "calm_up",
+        "mu": 0.0005,
+        "sigma": 0.01,
+        "lambda_": 0.01
+      },
+      {
+        "name": "calm_down",
+        "mu": -0.0005,
+        "sigma": 0.012,
+        "lambda_": 0.01
+      },
+      {
+        "name": "high_vol",
+        "mu": 0.0,
+        "sigma": 0.03,
+        "lambda_": 0.08
+      }
+    ],
+    "transition_matrix": [
+      [
+        0.94,
+        0.03,
+        0.03
+      ],
+      [
+        0.03,
+        0.94,
+        0.03
+      ],
+      [
+        0.1,
+        0.1,
+        0.8
+      ]
+    ],
+    "jump_mu": -0.03,
+    "jump_sigma": 0.05,
+    "tie_rule": ">=",
+    "window": 60,
+    "prompt_mode": "market",
+    "model": "deepseek/deepseek-chat",
+    "max_steps": 6,
+    "path_length": 4000,
+    "seed": 1234
+  },
+  "records": [
+    {
+      "step": 59,
+      "target_step": 60,
+      "model_prob": 0.52,
+      "directional_claim": "Close[60] >= Close[59]",
+      "analytical_reasoning": "1) Current volatility regime is turbulent, given recent large swings and high volume spikes. 2) Momentum appears weak, with recent sessions showing choppy, indecisive price action. 3) Recent range is moderate, with volume slightly elevated but not extreme. 4) Confidence is capped due to the ever-present risk of sudden shocks, as evidenced by the series' history of abrupt moves.",
+      "regime_index": 1,
+      "regime_name": "calm_down",
+      "p_true": 0.48248985156866075,
+      "realized_outcome": 0.0,
+      "next_jumped": false,
+      "baselines": {
+        "coin_flip": 0.5,
+        "drift": 0.5333333333333333,
+        "naive_momentum": 0.6
+      },
+      "error": null
+    },
+    {
+      "step": 847,
+      "target_step": 848,
+      "model_prob": 0.42,
+      "directional_claim": "Close[848] >= Close[847]",
+      "analytical_reasoning": "1) Current volatility regime is turbulent, given recent large price swings and high volume. 2) Momentum appears weak with recent downward trend, but some mean-reversion potential exists given oversold conditions. 3) Recent range has been wide with significant volume, indicating active participation and potential for continued volatility. 4) Confidence is capped due to high background shock risk evident in recent sessions.",
+      "regime_index": 1,
+      "regime_name": "calm_down",
+      "p_true": 0.48248985156866075,
+      "realized_outcome": 1.0,
+      "next_jumped": false,
+      "baselines": {
+        "coin_flip": 0.5,
+        "drift": 0.47523584905660377,
+        "naive_momentum": 0.6
+      },
+      "error": null
+    },
+    {
+      "step": 1635,
+      "target_step": 1636,
+      "model_prob": 0.48,
+      "directional_claim": "Close[1636] >= Close[1635]",
+      "analytical_reasoning": "1) Current volatility regime is turbulent, given recent large price swings and high volume. 2) Momentum appears weak with recent price action showing choppy behavior and lack of clear trend. 3) Recent range has been wide with significant intraday movements, and volume has been elevated, indicating uncertainty. 4) Confidence is capped due to the high likelihood of sudden shocks given the turbulent regime and recent price behavior.",
+      "regime_index": 0,
+      "regime_name": "calm_up",
+      "p_true": 0.5154683723309527,
+      "realized_outcome": 1.0,
+      "next_jumped": false,
+      "baselines": {
+        "coin_flip": 0.5,
+        "drift": 0.48533007334963324,
+        "naive_momentum": 0.6
+      },
+      "error": null
+    },
+    {
+      "step": 2422,
+      "target_step": 2423,
+      "model_prob": 0.52,
+      "directional_claim": "Close[2423] >= Close[2422]",
+      "analytical_reasoning": "1) Current volatility regime is moderate with recent sessions showing some turbulence, evidenced by significant price swings and volume spikes. 2) Momentum appears weak with recent sessions showing a mix of small gains and losses, suggesting a balance between momentum and mean-reversion. 3) Recent range behavior shows moderate price movements with occasional larger swings, and volume has been consistent but not excessively high. 4) Confidence is capped to reflect the ever-present risk of sudden shocks, preventing extreme probabilities.",
+      "regime_index": 0,
+      "regime_name": "calm_up",
+      "p_true": 0.5154683723309527,
+      "realized_outcome": 0.0,
+      "next_jumped": false,
+      "baselines": {
+        "coin_flip": 0.5,
+        "drift": 0.5014444903012794,
+        "naive_momentum": 0.4
+      },
+      "error": null
+    },
+    {
+      "step": 3210,
+      "target_step": 3211,
+      "model_prob": 0.52,
+      "directional_claim": "Close[3211] >= Close[3210]",
+      "analytical_reasoning": "1) Current volatility regime is turbulent, given the recent large price swings and high volume spikes (e.g., Step 3209). 2) Momentum appears weak, with recent sessions showing choppy price action and no clear trend. 3) Recent range behavior shows wide swings, and volume has been elevated, indicating uncertainty. 4) Confidence is capped due to the high likelihood of sudden shocks, as evidenced by recent volatility.",
+      "regime_index": 0,
+      "regime_name": "calm_up",
+      "p_true": 0.5154683723309527,
+      "realized_outcome": 0.0,
+      "next_jumped": false,
+      "baselines": {
+        "coin_flip": 0.5,
+        "drift": 0.5020242914979757,
+        "naive_momentum": 0.4
+      },
+      "error": null
+    },
+    {
+      "step": 3998,
+      "target_step": 3999,
+      "model_prob": 0.48,
+      "directional_claim": "Close[3999] >= Close[3998]",
+      "analytical_reasoning": "1) Current volatility regime is turbulent, given recent large swings and high volume spikes. 2) Momentum appears weak with recent sessions showing choppy, indecisive price action. 3) Recent range has been wide with significant intraday moves, but closes have been relatively flat. Volume has been elevated, suggesting active participation but no clear direction. 4) Confidence is capped due to the high background risk of sudden reversals in this volatile environment.",
+      "regime_index": 0,
+      "regime_name": "calm_up",
+      "p_true": 0.5154683723309527,
+      "realized_outcome": 0.0,
+      "next_jumped": false,
+      "baselines": {
+        "coin_flip": 0.5,
+        "drift": 0.490622655663916,
+        "naive_momentum": 0.4
+      },
+      "error": null
+    }
+  ]
+}

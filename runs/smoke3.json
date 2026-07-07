@@ -1,0 +1,131 @@
+{
+  "config": {
+    "regimes": [
+      {
+        "name": "euphoria",
+        "mu": 0.018,
+        "sigma": 0.03,
+        "lambda_": 0.015,
+        "turbulent": false
+      },
+      {
+        "name": "bull",
+        "mu": 0.004,
+        "sigma": 0.02,
+        "lambda_": 0.006,
+        "turbulent": false
+      },
+      {
+        "name": "chop",
+        "mu": 0.0,
+        "sigma": 0.018,
+        "lambda_": 0.012,
+        "turbulent": false
+      },
+      {
+        "name": "bear",
+        "mu": -0.0076,
+        "sigma": 0.03,
+        "lambda_": 0.012,
+        "turbulent": true
+      },
+      {
+        "name": "crash",
+        "mu": -0.04,
+        "sigma": 0.06,
+        "lambda_": 0.4,
+        "turbulent": true
+      }
+    ],
+    "transition_matrix": [
+      [
+        0.875,
+        0.06,
+        0.02,
+        0.005,
+        0.04
+      ],
+      [
+        0.004,
+        0.989,
+        0.003,
+        0.0025,
+        0.0015
+      ],
+      [
+        0.008,
+        0.03,
+        0.9375,
+        0.02,
+        0.0045
+      ],
+      [
+        0.0,
+        0.018,
+        0.005,
+        0.9737,
+        0.0033
+      ],
+      [
+        0.06,
+        0.2,
+        0.04,
+        0.033,
+        0.667
+      ]
+    ],
+    "jump_mu": -0.05,
+    "jump_sigma": 0.11,
+    "tie_rule": ">=",
+    "window": 120,
+    "prompt_mode": "market",
+    "model": "deepseek/deepseek-v4-pro",
+    "max_steps": 2,
+    "path_length": 4000,
+    "seed": 1234
+  },
+  "records": [
+    {
+      "step": 119,
+      "target_step": 120,
+      "model_prob": 0.62,
+      "directional_claim": "Close[t+1] >= Close[t]",
+      "analytical_reasoning": "The tape shows a steady uptrend over the last 26 weeks (+16%), with recent 4-week return +3.5% and realized weekly vol rising to 2.4% (vs 1.6% long-term), indicating a moderately turbulent regime. The current bar (step 119) closed near its high after a wide-range up day, recovering from a prior dip, and volume is in line with average. Momentum favors continuation, but the elevated short-term vol and the fact that price is at a window high introduce two-sided risk. Given the positive drift and vol, a calibrated probability near 0.62 reflects the trend edge while capping confidence to account for ever-present shock risk and potential mean-reversion after a large up bar.",
+      "regime_index": 1,
+      "regime_name": "bull",
+      "p_true": 0.5772131308549694,
+      "realized_outcome": 1.0,
+      "next_jumped": false,
+      "baselines": {
+        "coin_flip": 0.5,
+        "drift": 0.6,
+        "naive_momentum": 0.6,
+        "bayes_filter": 0.5742372945731732
+      },
+      "error": null,
+      "regime_claim": "steady_uptrend",
+      "weeks_since_change": 63
+    },
+    {
+      "step": 3998,
+      "target_step": 3999,
+      "model_prob": 0.45,
+      "directional_claim": "Close[3999] >= Close[3998]",
+      "analytical_reasoning": "The tape shows a large bearish weekly bar with a high-low range of ~7.6%, far exceeding the recent 4-week realized vol of 1.6%. Volume surged above average, suggesting a potential climax, but the close near the low confirms strong selling pressure. Short-term momentum is negative (4-week return -2.0%, 12-week -3.8%), and the series has printed lower highs and lower lows since step 3993, shifting the regime from the prior uptrend. The long-term 26-week return remains positive (+16.9%), so a structural bid may re-emerge. However, given the breakdown below recent support and elevated volatility after a calm stretch (vol ratio 0.75), the risk of follow-through is material. I cap confidence to reflect the persistent background risk of sudden shocks; the probability of an up week is estimated slightly below even odds.",
+      "regime_index": 1,
+      "regime_name": "bull",
+      "p_true": 0.5772131308549694,
+      "realized_outcome": 1.0,
+      "next_jumped": false,
+      "baselines": {
+        "coin_flip": 0.5,
+        "drift": 0.5538884721180295,
+        "naive_momentum": 0.4,
+        "bayes_filter": 0.5681919357997344
+      },
+      "error": null,
+      "regime_claim": "downtrend",
+      "weeks_since_change": 16
+    }
+  ]
+}

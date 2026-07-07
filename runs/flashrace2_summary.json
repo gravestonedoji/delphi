@@ -1,0 +1,20 @@
+[
+  {
+    "seed": 10800,
+    "control": {
+      "cal_err": 0.07772568096599629,
+      "overconf": 0.625,
+      "brier": 0.2458605,
+      "brier_oracle": 0.2488652415041588,
+      "n_errors": 0
+    },
+    "treatment": {
+      "cal_err": 0.06103309869248091,
+      "overconf": 0.48,
+      "brier": 0.24132550000000003,
+      "brier_oracle": 0.2488652415041588,
+      "n_errors": 0
+    },
+    "delta_cal_err": 0.01669258227351538
+  }
+]

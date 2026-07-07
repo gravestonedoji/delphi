@@ -1,0 +1,12 @@
+{
+  "prompts": [
+    {
+      "slug": "v1-default",
+      "name": "v1 default",
+      "notes": "Seeded from prompts/market.txt \u2014 the prompt every experiment so far used.",
+      "builtin": true,
+      "created_at": 1781226460.8807986,
+      "updated_at": 1781226460.8807986
+    }
+  ]
+}

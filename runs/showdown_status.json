@@ -1,0 +1,122 @@
+{
+  "started_at": 1781111792.3181155,
+  "args": {
+    "models": "showdown_models.txt",
+    "seeds": 3,
+    "steps": 100,
+    "workers": 12,
+    "base_seed": 20000,
+    "validate": false
+  },
+  "units": [
+    {
+      "model": "deepseek/deepseek-v4-flash",
+      "seed": 20000,
+      "checkpoint": "runs\\showdown_deepseek_deepseek-v4-flash_s20000.jsonl",
+      "expected": 100,
+      "done": 100
+    },
+    {
+      "model": "anthropic/claude-haiku-4.5",
+      "seed": 20000,
+      "checkpoint": "runs\\showdown_anthropic_claude-haiku-4.5_s20000.jsonl",
+      "expected": 100,
+      "done": 100
+    },
+    {
+      "model": "deepseek/deepseek-v3.2",
+      "seed": 20000,
+      "checkpoint": "runs\\showdown_deepseek_deepseek-v3.2_s20000.jsonl",
+      "expected": 100,
+      "done": 100
+    },
+    {
+      "model": "moonshotai/kimi-k2-0905",
+      "seed": 20000,
+      "checkpoint": "runs\\showdown_moonshotai_kimi-k2-0905_s20000.jsonl",
+      "expected": 100,
+      "done": 100
+    },
+    {
+      "model": "meta-llama/llama-3.3-70b-instruct:free",
+      "seed": 20000,
+      "checkpoint": "runs\\showdown_meta-llama_llama-3.3-70b-instruct_free_s20000.jsonl",
+      "expected": 100,
+      "done": 100
+    },
+    {
+      "model": "deepseek/deepseek-v4-flash",
+      "seed": 20100,
+      "checkpoint": "runs\\showdown_deepseek_deepseek-v4-flash_s20100.jsonl",
+      "expected": 100,
+      "done": 100
+    },
+    {
+      "model": "anthropic/claude-haiku-4.5",
+      "seed": 20100,
+      "checkpoint": "runs\\showdown_anthropic_claude-haiku-4.5_s20100.jsonl",
+      "expected": 100,
+      "done": 100
+    },
+    {
+      "model": "deepseek/deepseek-v3.2",
+      "seed": 20100,
+      "checkpoint": "runs\\showdown_deepseek_deepseek-v3.2_s20100.jsonl",
+      "expected": 100,
+      "done": 100
+    },
+    {
+      "model": "moonshotai/kimi-k2-0905",
+      "seed": 20100,
+      "checkpoint": "runs\\showdown_moonshotai_kimi-k2-0905_s20100.jsonl",
+      "expected": 100,
+      "done": 100
+    },
+    {
+      "model": "meta-llama/llama-3.3-70b-instruct:free",
+      "seed": 20100,
+      "checkpoint": "runs\\showdown_meta-llama_llama-3.3-70b-instruct_free_s20100.jsonl",
+      "expected": 100,
+      "done": 100
+    },
+    {
+      "model": "deepseek/deepseek-v4-flash",
+      "seed": 20200,
+      "checkpoint": "runs\\showdown_deepseek_deepseek-v4-flash_s20200.jsonl",
+      "expected": 100,
+      "done": 100
+    },
+    {
+      "model": "anthropic/claude-haiku-4.5",
+      "seed": 20200,
+      "checkpoint": "runs\\showdown_anthropic_claude-haiku-4.5_s20200.jsonl",
+      "expected": 100,
+      "done": 100
+    },
+    {
+      "model": "deepseek/deepseek-v3.2",
+      "seed": 20200,
+      "checkpoint": "runs\\showdown_deepseek_deepseek-v3.2_s20200.jsonl",
+      "expected": 100,
+      "done": 100
+    },
+    {
+      "model": "moonshotai/kimi-k2-0905",
+      "seed": 20200,
+      "checkpoint": "runs\\showdown_moonshotai_kimi-k2-0905_s20200.jsonl",
+      "expected": 100,
+      "done": 100
+    },
+    {
+      "model": "meta-llama/llama-3.3-70b-instruct:free",
+      "seed": 20200,
+      "checkpoint": "runs\\showdown_meta-llama_llama-3.3-70b-instruct_free_s20200.jsonl",
+      "expected": 100,
+      "done": 100
+    }
+  ],
+  "updated_at": 1781113726.1787996,
+  "pid": 29212,
+  "current": null,
+  "finished_at": 1781113726.1787996
+}

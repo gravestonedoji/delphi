@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "delphi"
+version = "0.0.1"
+description = "Synthetic calibration harness: a known-generator price world with a closed-form answer key for grading LLM forecaster calibration."
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    # forecaster/model-wiring deps (deferred, used only after the gate):
+    "openai>=1.0",          # OpenAI-compatible client pointed at OpenRouter
+    "python-dotenv>=1.0",
+    "matplotlib>=3.9",      # visualization (delphi viz)
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+web = ["fastapi>=0.115", "uvicorn[standard]>=0.30", "httpx>=0.27"]
+
+[tool.setuptools.packages.find]
+include = ["delphi*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: heavier end-to-end checks over the real runs/ files"]

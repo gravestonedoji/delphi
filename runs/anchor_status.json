@@ -1,0 +1,61 @@
+{
+  "started_at": 1781126909.3938262,
+  "args": {
+    "model": "deepseek/deepseek-v4-flash",
+    "seeds": 3,
+    "steps": 100,
+    "workers": 12,
+    "base_seed": 40000,
+    "lag": 2,
+    "shrink": 0.85,
+    "noise": 0.03
+  },
+  "units": [
+    {
+      "model": "blind",
+      "seed": 40000,
+      "checkpoint": "runs\\anchor_blind_s40000.jsonl",
+      "expected": 100,
+      "done": 100
+    },
+    {
+      "model": "informed",
+      "seed": 40000,
+      "checkpoint": "runs\\anchor_informed_s40000.jsonl",
+      "expected": 100,
+      "done": 100
+    },
+    {
+      "model": "blind",
+      "seed": 40100,
+      "checkpoint": "runs\\anchor_blind_s40100.jsonl",
+      "expected": 100,
+      "done": 100
+    },
+    {
+      "model": "informed",
+      "seed": 40100,
+      "checkpoint": "runs\\anchor_informed_s40100.jsonl",
+      "expected": 100,
+      "done": 100
+    },
+    {
+      "model": "blind",
+      "seed": 40200,
+      "checkpoint": "runs\\anchor_blind_s40200.jsonl",
+      "expected": 100,
+      "done": 100
+    },
+    {
+      "model": "informed",
+      "seed": 40200,
+      "checkpoint": "runs\\anchor_informed_s40200.jsonl",
+      "expected": 100,
+      "done": 100
+    }
+  ],
+  "updated_at": 1781127869.2043114,
+  "pid": 7008,
+  "current": null,
+  "finished_at": 1781127869.2043114
+}

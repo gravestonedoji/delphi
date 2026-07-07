@@ -1,0 +1,88 @@
+{
+  "config": {
+    "regimes": [
+      {
+        "name": "calm_up",
+        "mu": 0.0005,
+        "sigma": 0.01,
+        "lambda_": 0.01
+      },
+      {
+        "name": "calm_down",
+        "mu": -0.0005,
+        "sigma": 0.012,
+        "lambda_": 0.01
+      },
+      {
+        "name": "high_vol",
+        "mu": 0.0,
+        "sigma": 0.03,
+        "lambda_": 0.08
+      }
+    ],
+    "transition_matrix": [
+      [
+        0.94,
+        0.03,
+        0.03
+      ],
+      [
+        0.03,
+        0.94,
+        0.03
+      ],
+      [
+        0.1,
+        0.1,
+        0.8
+      ]
+    ],
+    "jump_mu": -0.03,
+    "jump_sigma": 0.05,
+    "tie_rule": ">=",
+    "window": 60,
+    "prompt_mode": "market",
+    "model": "deepseek/deepseek-v4-pro",
+    "max_steps": 2,
+    "path_length": 4000,
+    "seed": 1234
+  },
+  "records": [
+    {
+      "step": 59,
+      "target_step": 60,
+      "model_prob": 0.55,
+      "directional_claim": "Close[60] >= Close[59]",
+      "analytical_reasoning": "The series has settled into a calmer regime after the vol spike at steps 44-47, with daily ranges around 1-2 points and average volume ~1M. Recent price action shows short-term momentum with alternating up/down patterns, but an overall slight upward drift from the 46 low. However, the up day at 59 had lower volume than the preceding down day, and the close was off the high, hinting at potential momentum fading. Given the history of sudden large shocks (e.g., steps 44,46) that occurred without warning, I cap maximum confidence at 0.55 to reflect tail risk, resulting in a forecast of 0.55.",
+      "regime_index": 1,
+      "regime_name": "calm_down",
+      "p_true": 0.48248985156866075,
+      "realized_outcome": 0.0,
+      "next_jumped": false,
+      "baselines": {
+        "coin_flip": 0.5,
+        "drift": 0.5333333333333333,
+        "naive_momentum": 0.6
+      },
+      "error": null
+    },
+    {
+      "step": 3998,
+      "target_step": 3999,
+      "model_prob": 0.44,
+      "directional_claim": "Close[3999] >= Close[3998]",
+      "analytical_reasoning": "1) Volatility regime: turbulent, with large swings and a notable crash at step 3970 followed by elevated ranges. Recent bar 3998 shows range contraction, potentially before expansion. 2) Momentum vs. mean-reversion: short-term downtrend with lower lows, but alternating up/down pattern over last 5 sessions suggests possible mean-reversion. Overall, downward bias with about 7 up closes out of last 19. 3) Recent range and volume: high but declining volume after crash, moderate levels now. The close is near the lower part of the recent consolidation, which could attract buying. 4) Background shock risk is high given the turbulent regime, so confidence is capped; true probability slightly below 0.5 due to prevailing bearish pressure but not extreme.",
+      "regime_index": 0,
+      "regime_name": "calm_up",
+      "p_true": 0.5154683723309527,
+      "realized_outcome": 0.0,
+      "next_jumped": false,
+      "baselines": {
+        "coin_flip": 0.5,
+        "drift": 0.490622655663916,
+        "naive_momentum": 0.4
+      },
+      "error": null
+    }
+  ]
+}

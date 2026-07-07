@@ -1,0 +1,19 @@
+# secrets — never commit; use .env.example as the template
+.env
+
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+
+# frontend deps + build output (delphi_web.bat builds on first start)
+webapp/web/node_modules/
+webapp/web/dist/
+
+# machine-local claude settings (launch.json is shared, settings.local.json is not)
+.claude/settings.local.json
+
+# local logs and scratch files
+runs/web/*.log
+runs/_z*.txt

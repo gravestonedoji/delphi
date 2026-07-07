@@ -1,0 +1,13 @@
+[
+  {
+    "lessons_file": "runs/lessons2.txt",
+    "model": "deepseek/deepseek-v4-flash",
+    "design": "paired-seed, 9 full + 1 partial (123 matched steps)",
+    "seeds": 10,
+    "helped_in": 10,
+    "mean_delta_cal_err": 0.017048483047320633,
+    "se": 0.0009647558777123655,
+    "verdict": "PASS",
+    "note": "math (LOSO isotonic) and lessons stack; see flashrace summaries"
+  }
+]

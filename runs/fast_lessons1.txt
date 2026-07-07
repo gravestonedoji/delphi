@@ -1,0 +1,7 @@
+## LESSONS FROM YOUR PRIOR SESSIONS (apply these now)
+1. Anchor probabilities to the base rate of the prevailing regime (e.g., ~0.58 for bull, ~0.40 for bear) and only deviate slightly based on recent signals.
+2. Do not fight the trend: in a bull regime, default to p(UP) > 0.5; in a bear regime, default to p(UP) < 0.5.
+3. In turbulent conditions, reduce confidence—do not mistake high volatility for high predictability.
+4. Treat short-term reversal patterns as weak signals unless they align with the broader regime.
+5. When the true probability is unknown, stay closer to 0.5 to avoid large calibration errors.
+Confidence policy: I will set probabilities closer to the regime's base rate and deliberately lower my confidence in turbulent conditions to avoid the overconfidence that hurt calibration.

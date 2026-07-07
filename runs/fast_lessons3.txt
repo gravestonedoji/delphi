@@ -1,0 +1,6 @@
+## LESSONS FROM YOUR PRIOR SESSIONS (apply these now)
+1. Cap probabilities at 0.60 and floor at 0.40 unless there is overwhelming evidence of a euphoria or crash regime.
+2. Do not let high volatility or sharp reversals override the persistent regime bias; in euphoria, stay bullish; in crash, stay bearish.
+3. When a strong trend appears, verify it against longer-term base rates and potential regime labels before increasing edge.
+4. Avoid overreacting to the last few candles; the true probability rarely strays far from 0.5, so large edges are usually unearned.
+Confidence policy: I will set probabilities closer to 0.5 by default, only moving toward 0.6 or 0.4 when I have high conviction in a bull/bear regime, and toward 0.7/0.3 only if I am certain of euphoria or crash.

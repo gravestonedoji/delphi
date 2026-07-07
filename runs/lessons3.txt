@@ -1,0 +1,6 @@
+## LESSONS FROM YOUR PRIOR SESSIONS (apply these now)
+1. Do not forecast a trend reversal unless there is a clear, high-volume climax or a break of a significant structural level; a few down candles in an uptrend is not a reversal signal.
+2. When a regime is clearly labeled 'euphoria' or 'crash' in hindsight, the true probability is likely extreme; my forecasts should reflect higher conviction, not revert to a timid 0.48-0.55 range.
+3. My base rate for a high-confidence forecast (>0.55 or <0.45) should be drastically reduced unless volatility is low and the trend is exceptionally persistent.
+4. Distinguish between a 'turbulent' but trending market and a 'choppy' mean-reverting market; my reasoning often conflated the two.
+Confidence policy: I will cap my forecast probability at 0.55 (or floor at 0.45) unless I can identify at least two confirming non-price signals (e.g., volume climax, volatility contraction) to justify a stronger edge, to eliminate the 28% overconfidence rate.

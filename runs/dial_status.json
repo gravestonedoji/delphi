@@ -1,0 +1,102 @@
+{
+  "started_at": 1781115774.1721835,
+  "args": {
+    "model": "deepseek/deepseek-v4-flash",
+    "efforts": "none,low,high,xhigh",
+    "seeds": 3,
+    "steps": 100,
+    "workers": 12,
+    "base_seed": 35000,
+    "validate": false
+  },
+  "units": [
+    {
+      "model": "none",
+      "seed": 35000,
+      "checkpoint": "runs\\dial_none_s35000.jsonl",
+      "expected": 100,
+      "done": 100
+    },
+    {
+      "model": "low",
+      "seed": 35000,
+      "checkpoint": "runs\\dial_low_s35000.jsonl",
+      "expected": 100,
+      "done": 100
+    },
+    {
+      "model": "high",
+      "seed": 35000,
+      "checkpoint": "runs\\dial_high_s35000.jsonl",
+      "expected": 100,
+      "done": 100
+    },
+    {
+      "model": "xhigh",
+      "seed": 35000,
+      "checkpoint": "runs\\dial_xhigh_s35000.jsonl",
+      "expected": 100,
+      "done": 100
+    },
+    {
+      "model": "none",
+      "seed": 35100,
+      "checkpoint": "runs\\dial_none_s35100.jsonl",
+      "expected": 100,
+      "done": 100
+    },
+    {
+      "model": "low",
+      "seed": 35100,
+      "checkpoint": "runs\\dial_low_s35100.jsonl",
+      "expected": 100,
+      "done": 100
+    },
+    {
+      "model": "high",
+      "seed": 35100,
+      "checkpoint": "runs\\dial_high_s35100.jsonl",
+      "expected": 100,
+      "done": 100
+    },
+    {
+      "model": "xhigh",
+      "seed": 35100,
+      "checkpoint": "runs\\dial_xhigh_s35100.jsonl",
+      "expected": 100,
+      "done": 100
+    },
+    {
+      "model": "none",
+      "seed": 35200,
+      "checkpoint": "runs\\dial_none_s35200.jsonl",
+      "expected": 100,
+      "done": 100
+    },
+    {
+      "model": "low",
+      "seed": 35200,
+      "checkpoint": "runs\\dial_low_s35200.jsonl",
+      "expected": 100,
+      "done": 100
+    },
+    {
+      "model": "high",
+      "seed": 35200,
+      "checkpoint": "runs\\dial_high_s35200.jsonl",
+      "expected": 100,
+      "done": 100
+    },
+    {
+      "model": "xhigh",
+      "seed": 35200,
+      "checkpoint": "runs\\dial_xhigh_s35200.jsonl",
+      "expected": 100,
+      "done": 100
+    }
+  ],
+  "updated_at": 1781126362.7482443,
+  "pid": 29692,
+  "current": null,
+  "finished_at": 1781126362.7482443
+}

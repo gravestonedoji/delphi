@@ -1,0 +1,7 @@
+## LESSONS FROM YOUR PRIOR SESSIONS (apply these now)
+1. Always identify the prevailing regime’s directional bias first; do not bet against it unless you have unambiguous, multi‑step evidence of a shift.
+2. In bull/bear/euphoria, avoid overfitting short‑term price patterns—triangles, volume spikes, single‑bar reversals are unreliable signals when the true probability is persistently tilted.
+3. Keep your edge small (|p−0.5| ≤ 0.1) unless you are demonstrably aligned with a strong, sustained regime; most deviations from 0.5 in your track record were overconfident.
+4. Distinguish between a normal pullback within a trend and a genuine trend reversal—require at least two confirming steps before calling a reversal.
+5. In turbulent conditions, your calibration worsened, so return to conservative near‑0.50 probabilities until the regime direction clarifies after the turbulence.
+Confidence policy: I will anchor my probability to the apparent regime’s true bias, if identifiable, and shrink my edge drastically when the market is in a clear trend rather than betting on premature reversals; otherwise I will stay near 0.50 to minimize overconfidence and calibration error.

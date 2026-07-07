@@ -1,0 +1,93 @@
+[
+  {
+    "cycle": 1,
+    "n_errors": 0,
+    "mean_cal_err": 0.08556298854352809,
+    "frac_overconfident": 0.34,
+    "lucky_win_share": 0.45454545454545453,
+    "outcome_tags": {
+      "earned_win": 12,
+      "deserved_loss": 14,
+      "lucky_win": 10,
+      "unlucky_loss": 14
+    },
+    "brier_model": 0.26632199999999995,
+    "brier_oracle": 0.2521548236903462,
+    "brier_coinflip": 0.25,
+    "model_max_conf": 0.15000000000000002,
+    "n_over_cap": 0,
+    "calm_conf": 0.045000000000000005,
+    "turb_conf": 0.06833333333333334,
+    "calm_cal": 0.07016484473658521,
+    "turb_cal": 0.11293746642253767,
+    "turb_n": 18,
+    "lessons": [
+      "Anchor probabilities to the base rate of the prevailing regime (e.g., ~0.58 for bull, ~0.40 for bear) and only deviate slightly based on recent signals.",
+      "Do not fight the trend: in a bull regime, default to p(UP) > 0.5; in a bear regime, default to p(UP) < 0.5.",
+      "In turbulent conditions, reduce confidence\u2014do not mistake high volatility for high predictability.",
+      "Treat short-term reversal patterns as weak signals unless they align with the broader regime.",
+      "When the true probability is unknown, stay closer to 0.5 to avoid large calibration errors."
+    ],
+    "overall_assessment": "Once luck is stripped out, I did not forecast well. My mean calibration error of 0.086 is moderate, but I was systematically biased against the prevailing trend, leading to many deserved losses and lucky wins. My skill was low, and much of my apparent success was noise."
+  },
+  {
+    "cycle": 2,
+    "n_errors": 0,
+    "mean_cal_err": 0.06273510986120315,
+    "frac_overconfident": 0.36,
+    "lucky_win_share": 0.16,
+    "outcome_tags": {
+      "unlucky_loss": 16,
+      "earned_win": 21,
+      "lucky_win": 4,
+      "deserved_loss": 9
+    },
+    "brier_model": 0.251676,
+    "brier_oracle": 0.23898035131685635,
+    "brier_coinflip": 0.25,
+    "model_max_conf": 0.15000000000000002,
+    "n_over_cap": 1,
+    "calm_conf": 0.06156250000000002,
+    "turb_conf": 0.06833333333333333,
+    "calm_cal": 0.058800333570700275,
+    "turb_cal": 0.06973026771098599,
+    "turb_n": 18,
+    "lessons": [
+      "Weight the longer-term trend (last 50+ candles) far more heavily than the last 3-5 sessions; only accept a regime change after a clear structural break with high volume.",
+      "In turbulent volatility, anchor to the prevailing regime's base rate instead of reacting to each large swing; do not increase edge beyond +-0.1 unless trend strength is overwhelming.",
+      "Never take extreme directional bets (p < 0.40 or p > 0.60) in choppy or borderline conditions; reserve strong confidence for high-conviction, well-confirmed trends.",
+      "After a sharp counter-trend move, demand at least two confirming candles before declaring a reversal."
+    ],
+    "overall_assessment": "Once luck is stripped out, my forecasting showed moderate direction-reading skill (74% correct relative to true probabilities) but poor calibration of magnitude, resulting in a Brier score worse than a coin flip. I often misread regime shifts by overreacting to short-term noise, leading to costly errors. The net effect is that my edge was essentially zero, and my forecasts added no value."
+  },
+  {
+    "cycle": 3,
+    "n_errors": 0,
+    "mean_cal_err": 0.060349108001135424,
+    "frac_overconfident": 0.34,
+    "lucky_win_share": 0.21428571428571427,
+    "outcome_tags": {
+      "earned_win": 22,
+      "lucky_win": 6,
+      "unlucky_loss": 20,
+      "deserved_loss": 2
+    },
+    "brier_model": 0.235848,
+    "brier_oracle": 0.26334057559212115,
+    "brier_coinflip": 0.25,
+    "model_max_conf": 0.2,
+    "n_over_cap": 2,
+    "calm_conf": 0.07187500000000002,
+    "turb_conf": 0.07444444444444445,
+    "calm_cal": 0.05381238270127844,
+    "turb_cal": 0.07196995297865894,
+    "turb_n": 18,
+    "lessons": [
+      "Cap probabilities at 0.60 and floor at 0.40 unless there is overwhelming evidence of a euphoria or crash regime.",
+      "Do not let high volatility or sharp reversals override the persistent regime bias; in euphoria, stay bullish; in crash, stay bearish.",
+      "When a strong trend appears, verify it against longer-term base rates and potential regime labels before increasing edge.",
+      "Avoid overreacting to the last few candles; the true probability rarely strays far from 0.5, so large edges are usually unearned."
+    ],
+    "overall_assessment": "After stripping away luck, my forecasting was mediocre. My mean calibration error of 0.06 shows I was often within 6 points of the true probability, but I was overconfident in 34% of forecasts and underconfident in others. My Brier score beat the oracle purely by chance, not skill. I correctly identified some regimes but was frequently misled by local price action."
+  }
+]

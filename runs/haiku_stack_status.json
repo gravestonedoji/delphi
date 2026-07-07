@@ -1,0 +1,87 @@
+{
+  "started_at": 1781114953.793739,
+  "args": {
+    "model": "anthropic/claude-haiku-4.5",
+    "seeds": 5,
+    "steps": 100,
+    "workers": 8,
+    "base_seed": 30000,
+    "lessons": "runs/lessons2.txt"
+  },
+  "units": [
+    {
+      "model": "control",
+      "seed": 30000,
+      "checkpoint": "runs\\haiku_stack_control_s30000.jsonl",
+      "expected": 100,
+      "done": 100
+    },
+    {
+      "model": "lessons",
+      "seed": 30000,
+      "checkpoint": "runs\\haiku_stack_lessons_s30000.jsonl",
+      "expected": 100,
+      "done": 100
+    },
+    {
+      "model": "control",
+      "seed": 30100,
+      "checkpoint": "runs\\haiku_stack_control_s30100.jsonl",
+      "expected": 100,
+      "done": 100
+    },
+    {
+      "model": "lessons",
+      "seed": 30100,
+      "checkpoint": "runs\\haiku_stack_lessons_s30100.jsonl",
+      "expected": 100,
+      "done": 100
+    },
+    {
+      "model": "control",
+      "seed": 30200,
+      "checkpoint": "runs\\haiku_stack_control_s30200.jsonl",
+      "expected": 100,
+      "done": 100
+    },
+    {
+      "model": "lessons",
+      "seed": 30200,
+      "checkpoint": "runs\\haiku_stack_lessons_s30200.jsonl",
+      "expected": 100,
+      "done": 100
+    },
+    {
+      "model": "control",
+      "seed": 30300,
+      "checkpoint": "runs\\haiku_stack_control_s30300.jsonl",
+      "expected": 100,
+      "done": 100
+    },
+    {
+      "model": "lessons",
+      "seed": 30300,
+      "checkpoint": "runs\\haiku_stack_lessons_s30300.jsonl",
+      "expected": 100,
+      "done": 100
+    },
+    {
+      "model": "control",
+      "seed": 30400,
+      "checkpoint": "runs\\haiku_stack_control_s30400.jsonl",
+      "expected": 100,
+      "done": 100
+    },
+    {
+      "model": "lessons",
+      "seed": 30400,
+      "checkpoint": "runs\\haiku_stack_lessons_s30400.jsonl",
+      "expected": 100,
+      "done": 100
+    }
+  ],
+  "updated_at": 1781115668.8229718,
+  "pid": 5180,
+  "current": null,
+  "finished_at": 1781115668.8229718
+}

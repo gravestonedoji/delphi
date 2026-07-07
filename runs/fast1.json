@@ -1,0 +1,989 @@
+{
+  "config": {
+    "regimes": [
+      {
+        "name": "euphoria",
+        "mu": 0.018,
+        "sigma": 0.03,
+        "lambda_": 0.015,
+        "turbulent": false
+      },
+      {
+        "name": "bull",
+        "mu": 0.004,
+        "sigma": 0.02,
+        "lambda_": 0.006,
+        "turbulent": false
+      },
+      {
+        "name": "chop",
+        "mu": 0.0,
+        "sigma": 0.018,
+        "lambda_": 0.012,
+        "turbulent": false
+      },
+      {
+        "name": "bear",
+        "mu": -0.0076,
+        "sigma": 0.03,
+        "lambda_": 0.012,
+        "turbulent": true
+      },
+      {
+        "name": "crash",
+        "mu": -0.04,
+        "sigma": 0.06,
+        "lambda_": 0.4,
+        "turbulent": true
+      }
+    ],
+    "transition_matrix": [
+      [
+        0.875,
+        0.06,
+        0.02,
+        0.005,
+        0.04
+      ],
+      [
+        0.004,
+        0.989,
+        0.003,
+        0.0025,
+        0.0015
+      ],
+      [
+        0.008,
+        0.03,
+        0.9375,
+        0.02,
+        0.0045
+      ],
+      [
+        0.0,
+        0.018,
+        0.005,
+        0.9737,
+        0.0033
+      ],
+      [
+        0.06,
+        0.2,
+        0.04,
+        0.033,
+        0.667
+      ]
+    ],
+    "jump_mu": -0.05,
+    "jump_sigma": 0.11,
+    "tie_rule": ">=",
+    "window": 120,
+    "prompt_mode": "market",
+    "model": "deepseek/deepseek-v4-pro",
+    "max_steps": 50,
+    "path_length": 4000,
+    "seed": 1234
+  },
+  "records": [
+    {
+      "step": 119,
+      "target_step": 120,
+      "model_prob": 0.6,
+      "directional_claim": "Close[120] >= Close[119]",
+      "analytical_reasoning": "Current volatility regime is elevated, evidenced by the large true range and a 3.7% rally in the most recent session. Momentum is strongly bullish, with the close near the session high and breaking above prior resistance near 222. Volume was significantly above average, confirming institutional participation. However, historical instances of large up days (>3%) in this series have produced an equal split of up and down follow-throughs (7 up, 7 down). The overall uptrend supports continuation, but the risk of a mean-reversion pullback after such an extended move is material. Background shock risk is always present, so I cap confidence below extremes. Balancing momentum against reversion risk yields a slight edge to the upside.",
+      "regime_index": 1,
+      "regime_name": "bull",
+      "p_true": 0.5772131308549694,
+      "realized_outcome": 1.0,
+      "next_jumped": false,
+      "baselines": {
+        "coin_flip": 0.5,
+        "drift": 0.6,
+        "naive_momentum": 0.6
+      },
+      "error": null
+    },
+    {
+      "step": 231,
+      "target_step": 232,
+      "model_prob": 0.62,
+      "directional_claim": "Close[t+1] >= Close[t]",
+      "analytical_reasoning": "Recent sessions show elevated volatility with a strong upward breakout from the 340-360 range (see Step 229). The last two sessions (230-231) printed large bullish candles on high volume, signaling momentum. However, after two large up days a mean-reverting pause is plausible, and the tape frequently shows sharp reversals. With the close near the session high but not at it, some selling pressure exists. I estimate a 62% chance of an up close, capping confidence at 0.62 to account for ever-present tail risk and the fact that even strong trends see frequent down days.",
+      "regime_index": 1,
+      "regime_name": "bull",
+      "p_true": 0.5772131308549694,
+      "realized_outcome": 1.0,
+      "next_jumped": false,
+      "baselines": {
+        "coin_flip": 0.5,
+        "drift": 0.5905172413793104,
+        "naive_momentum": 0.6
+      },
+      "error": null
+    },
+    {
+      "step": 278,
+      "target_step": 279,
+      "model_prob": 0.58,
+      "directional_claim": "Close[t+1] >= Close[t]",
+      "analytical_reasoning": "The series is in a strong upward trend with high recent volatility (daily ranges 10-20+ points). The unconditional up-day proportion in recent 50 bars is ~72%. However, after a down day, the probability of an up day drops to ~62% historically in this segment. Step 278 printed a wide-range bearish bar closing near the low, suggesting short-term selling pressure and possible further correction. Given the robust trend, the next session has a slightly better-than-even chance of bouncing, but the signal is weakened by the strong bearish candlestick. Confidence is capped at 0.58 to reflect background shock risk and the presence of both trend-following and mean-reversion forces.",
+      "regime_index": 3,
+      "regime_name": "bear",
+      "p_true": 0.40209745966836374,
+      "realized_outcome": 0.0,
+      "next_jumped": false,
+      "baselines": {
+        "coin_flip": 0.5,
+        "drift": 0.6129032258064516,
+        "naive_momentum": 0.6
+      },
+      "error": null
+    },
+    {
+      "step": 351,
+      "target_step": 352,
+      "model_prob": 0.52,
+      "directional_claim": "Close[t+1] >= Close[t]",
+      "analytical_reasoning": "Current regime is a volatile recovery following a flash crash (step 326). The price has retraced to the pre-pullback high near 557, forming potential resistance. Short-term momentum is positive with two strong up days, but intraday selling at the highs (close below open/high) suggests overhead pressure. Recent up-day frequency is near 50% (5/10), and large daily ranges persist. Given background shock risk and ambiguity at resistance, confidence is capped; estimated probability reflects a slight edge for continuation but remains close to a coin flip.",
+      "regime_index": 1,
+      "regime_name": "bull",
+      "p_true": 0.5772131308549694,
+      "realized_outcome": 1.0,
+      "next_jumped": false,
+      "baselines": {
+        "coin_flip": 0.5,
+        "drift": 0.6051136363636364,
+        "naive_momentum": 0.6
+      },
+      "error": null
+    },
+    {
+      "step": 464,
+      "target_step": 465,
+      "model_prob": 0.48,
+      "directional_claim": "Close[465] >= Close[464]",
+      "analytical_reasoning": "Recent price action shows a volatile downtrend with lower highs and lower lows. The current session (464) closed down for the second consecutive day, but formed a long lower shadow (low 841.84, close 858.00), indicating intraday buying demand. This pattern resembles step 456, which was followed by an up day. However, the broader trend remains bearish, with no clear reversal signal. Volume is elevated but within recent norms. Given the overall downward momentum and the ever-present risk of sudden shocks (evidenced by the crash at step 419), confidence is limited. The balance of evidence tilts slight bearish, but near even.",
+      "regime_index": 1,
+      "regime_name": "bull",
+      "p_true": 0.5772131308549694,
+      "realized_outcome": 1.0,
+      "next_jumped": false,
+      "baselines": {
+        "coin_flip": 0.5,
+        "drift": 0.6043010752688172,
+        "naive_momentum": 0.6
+      },
+      "error": null
+    },
+    {
+      "step": 537,
+      "target_step": 538,
+      "model_prob": 0.55,
+      "directional_claim": "Close[t+1] >= Close[t]",
+      "analytical_reasoning": "Current volatility regime is turbulent, following a massive crash at step 525 and subsequent choppy price action with wide daily ranges. Short-term momentum is positive with two consecutive up days (steps 536-537), suggesting a potential bounce from oversold levels. However, the close near session high but off it hints at some late selling pressure. The overall trend remains bearish, and in high volatility environments, sharp reversals are common. Given background shock risk, certainty is impossible, so confidence is capped. The balance of short-term upward momentum versus high volatility and longer-term weakness yields a slight edge for an up day.",
+      "regime_index": 3,
+      "regime_name": "bear",
+      "p_true": 0.40209745966836374,
+      "realized_outcome": 0.0,
+      "next_jumped": false,
+      "baselines": {
+        "coin_flip": 0.5,
+        "drift": 0.5985130111524164,
+        "naive_momentum": 0.4
+      },
+      "error": null
+    },
+    {
+      "step": 608,
+      "target_step": 609,
+      "model_prob": 0.52,
+      "directional_claim": "Close[609] >= Close[608]",
+      "analytical_reasoning": "Current volatility regime is turbulent, with daily ranges of 5-7% and a history of sudden crashes and spikes. Recent price action shows a pullback from 421 to 404, then a small bounce to 406. Momentum is slightly positive but the series is prone to sharp reversals. Volume is unremarkable. Given the high background shock risk, confidence is capped; the probability of an up move is estimated near a coin flip with a marginal bullish tilt from the short-term bounce.",
+      "regime_index": 2,
+      "regime_name": "chop",
+      "p_true": 0.4989874497279299,
+      "realized_outcome": 1.0,
+      "next_jumped": false,
+      "baselines": {
+        "coin_flip": 0.5,
+        "drift": 0.5845648604269293,
+        "naive_momentum": 0.4
+      },
+      "error": null
+    },
+    {
+      "step": 720,
+      "target_step": 721,
+      "model_prob": 0.48,
+      "directional_claim": "Close[721] >= Close[720]",
+      "analytical_reasoning": "1) Volatility regime: The series is turbulent, evidenced by the massive gap down and spike in volume at step 712, followed by continued wide swings. 2) Momentum vs. mean-reversion: Short-term momentum is slightly negative; the last two steps show a failed bounce and a move lower. The price is hovering near the middle of the recent range. 3) Recent range and volume: Step 720 formed an inside bar relative to the previous step, with a close near the low. Volume remains elevated above the pre-shock baseline, indicating active distribution or consolidation. 4) Background shock risk: Given the extreme dislocation in step 712 and the prevailing turbulence, the probability of a sudden directional move remains high. Therefore, confidence is capped, pulling the forecast back toward the center and away from the extremes.",
+      "regime_index": 1,
+      "regime_name": "bull",
+      "p_true": 0.5772131308549694,
+      "realized_outcome": 1.0,
+      "next_jumped": false,
+      "baselines": {
+        "coin_flip": 0.5,
+        "drift": 0.5728155339805825,
+        "naive_momentum": 0.4
+      },
+      "error": null
+    },
+    {
+      "step": 833,
+      "target_step": 834,
+      "model_prob": 0.62,
+      "directional_claim": "Close[834] >= Close[833]",
+      "analytical_reasoning": "The series shows a strong uptrend from step 825, with the last 9 sessions all closing higher than the previous close. The current session (833) closed near its high, continuing this momentum. Volatility has expanded recently (step 774 crash, step 806 drop) but the immediate regime is trending with relatively tight ranges. However, given the extended nature of the rally and the history of sudden sharp reversals (steps 735, 774, 806), the probability of a continued up move is tempered by the ever-present risk of a mean-reversion shock. The estimate reflects a bullish lean but caps confidence well below certainty.",
+      "regime_index": 1,
+      "regime_name": "bull",
+      "p_true": 0.5772131308549694,
+      "realized_outcome": 0.0,
+      "next_jumped": false,
+      "baselines": {
+        "coin_flip": 0.5,
+        "drift": 0.5719424460431655,
+        "naive_momentum": 0.6
+      },
+      "error": null
+    },
+    {
+      "step": 863,
+      "target_step": 864,
+      "model_prob": 0.61,
+      "directional_claim": "Close[864] >= Close[863]",
+      "analytical_reasoning": "Current regime is turbulent: a period of extreme calm (steps 855-861 with negligible ranges) ended with a sharp down bar (862) followed by a sharp up bar (863) that retraced much of the loss. This expansion suggests a volatility regime shift. Momentum is slightly bullish given the V-reversal from the 810 area (a higher low vs 744 in step 840) and the prevailing medium-term uptrend. However, the up bar's volume was lower than the prior down bar, and the close is still below the prior consolidation zone (~860), leaving the reversal unconfirmed. Range and volume are elevated, consistent with a market repricing but not yet committing to a direction. Background shock risk prevents high confidence; the probability is capped at 0.61 to reflect modest directional edge.",
+      "regime_index": 3,
+      "regime_name": "bear",
+      "p_true": 0.40209745966836374,
+      "realized_outcome": 0.0,
+      "next_jumped": true,
+      "baselines": {
+        "coin_flip": 0.5,
+        "drift": 0.5717592592592593,
+        "naive_momentum": 0.4
+      },
+      "error": null
+    },
+    {
+      "step": 959,
+      "target_step": 960,
+      "model_prob": 0.56,
+      "directional_claim": "Close[960] >= Close[959]",
+      "analytical_reasoning": "The series shows a strong uptrend from the 929 low, with five consecutive higher closes in the last six sessions. Volume is consistent and not signaling exhaustion. However, price is approaching prior resistance near 1047, and the sharp rally increases the risk of a mean-reversion pullback. Recent daily ranges have been wide (e.g., >2%), indicating elevated volatility and substantial two-sided risk. Given momentum, a slightly bullish bias is warranted, but the ever-present possibility of sudden shocks and the proximity to resistance cap confidence. Expected probability is tempered to reflect this balance.",
+      "regime_index": 1,
+      "regime_name": "bull",
+      "p_true": 0.5772131308549694,
+      "realized_outcome": 0.0,
+      "next_jumped": false,
+      "baselines": {
+        "coin_flip": 0.5,
+        "drift": 0.5697916666666667,
+        "naive_momentum": 0.6
+      },
+      "error": null
+    },
+    {
+      "step": 1063,
+      "target_step": 1064,
+      "model_prob": 0.38,
+      "directional_claim": "Close[1064] >= Close[1063]",
+      "analytical_reasoning": "The recent price action shows a sharp decline from the highs around step 1053-1054, with a significant drop in step 1054 (close 1089.61 from 1147.49) and continued weakness. The last three sessions (1061-1063) show a clear downtrend with lower highs and lower lows, closing near the session lows. Volume has been elevated during the declines (steps 1054, 1058, 1060), indicating distribution or panic selling. The current session (1063) closed at 1006.76, down 1.3% from the prior close, with a wide range and closing near the low. The series is in a turbulent, high-volatility regime with strong downward momentum. While mean-reversion is possible after such a drop, the persistent selling pressure and lack of bullish reversal signals suggest the path of least resistance remains down. However, background shock risk (both upside and downside) prevents certainty. The probability of an up or flat close is estimated below 50% but not extremely low due to potential for short-covering or mean-reversion bounces in such volatile conditions.",
+      "regime_index": 3,
+      "regime_name": "bear",
+      "p_true": 0.40209745966836374,
+      "realized_outcome": 1.0,
+      "next_jumped": false,
+      "baselines": {
+        "coin_flip": 0.5,
+        "drift": 0.5695488721804511,
+        "naive_momentum": 0.4
+      },
+      "error": null
+    },
+    {
+      "step": 1087,
+      "target_step": 1088,
+      "model_prob": 0.42,
+      "directional_claim": "Close[1088] >= Close[1087]",
+      "analytical_reasoning": "Current regime: extremely turbulent with parabolic expansion in daily ranges. Recent series: 13 down closes in last 20 sessions, heavy downside momentum. Today (1087) printed a large bearish candle with a long upper rejection (high 861.8, close 802.3) on elevated volume, indicating sellers overwhelmed intraday buying. The trend strongly favors continuation, but oversold extremes and the possibility of a sharp snapback prevent more extreme probability. Volume elevated across many down days, suggesting persistent distribution. Background shock risk (sudden reversal) caps confidence. Estimated probability of close >= current: 0.42.",
+      "regime_index": 3,
+      "regime_name": "bear",
+      "p_true": 0.40209745966836374,
+      "realized_outcome": 0.0,
+      "next_jumped": false,
+      "baselines": {
+        "coin_flip": 0.5,
+        "drift": 0.5652573529411765,
+        "naive_momentum": 0.4
+      },
+      "error": null
+    },
+    {
+      "step": 1110,
+      "target_step": 1111,
+      "model_prob": 0.42,
+      "directional_claim": "Close[t+1] >= Close[t]",
+      "analytical_reasoning": "Regime: extreme turbulence with a major bear trend after a collapse from 1100+ to 575. Momentum: strong downside as step 1110 broke recent support with a large bearish candle and close near the low. Volume spike confirms selling pressure. Mean-reversion potential exists after such a drop, but momentum favors continuation. Capped confidence at 0.42 given high tail-risk of sudden reversals or further crash.",
+      "regime_index": 3,
+      "regime_name": "bear",
+      "p_true": 0.40209745966836374,
+      "realized_outcome": 0.0,
+      "next_jumped": false,
+      "baselines": {
+        "coin_flip": 0.5,
+        "drift": 0.5616561656165616,
+        "naive_momentum": 0.4
+      },
+      "error": null
+    },
+    {
+      "step": 1134,
+      "target_step": 1135,
+      "model_prob": 0.5,
+      "directional_claim": "Close[t+1] >= Close[t]",
+      "analytical_reasoning": "Current regime: extremely high volatility (e.g., step 1134 range >70 points). Long-term momentum bearish (price down ~50% from peaks), but recent candle shows a long lower wick from an intraday low of 506.25, closing at 538.46, indicating strong buying interest at those levels. Short-term direction is mixed: after a seven-day rally, a volatile decline brought price to a new low, but recovery suggests indecision. Volume on 1134 moderate, not signaling a decisive shift. Forecast capped at 0.50 reflecting symmetrical background shock risk and no clear edge in either direction given the conflicting signals.",
+      "regime_index": 3,
+      "regime_name": "bear",
+      "p_true": 0.40209745966836374,
+      "realized_outcome": 0.0,
+      "next_jumped": false,
+      "baselines": {
+        "coin_flip": 0.5,
+        "drift": 0.560352422907489,
+        "naive_momentum": 0.4
+      },
+      "error": null
+    },
+    {
+      "step": 1157,
+      "target_step": 1158,
+      "model_prob": 0.38,
+      "directional_claim": "Close[1158] >= Close[1157]",
+      "analytical_reasoning": "The series is in a severe downtrend with accelerating losses and extremely high volume, indicating panic selling. The last bar (1157) made a new low of 249.34 but closed at 269.76, well off the low, suggesting some intraday buying. However, the trend of lower lows and lower closes remains intact. Given the momentum, the probability of an up day is below 0.5, but extreme oversold conditions and volume climax raise the chance of a bounce. I estimate a 0.38 probability, capping confidence due to background shock risk.",
+      "regime_index": 4,
+      "regime_name": "crash",
+      "p_true": 0.3559780441869785,
+      "realized_outcome": 1.0,
+      "next_jumped": false,
+      "baselines": {
+        "coin_flip": 0.5,
+        "drift": 0.5544041450777202,
+        "naive_momentum": 0.4
+      },
+      "error": null
+    },
+    {
+      "step": 1182,
+      "target_step": 1183,
+      "model_prob": 0.54,
+      "directional_claim": "Close[1183] >= Close[1182]",
+      "analytical_reasoning": "The series has been in a prolonged downtrend from ~1000 to ~290, with a recent stabilization and slight upward drift from step 1157 (low 249) to 1182 (close 290.3). The last 20 sessions show a mild upward bias with overlapping ranges, suggesting a low-momentum, mean-reverting regime. Volatility has contracted significantly from the crash levels (steps 1147-1157), now in a calmer phase. However, the history is punctuated by violent shocks (e.g., steps 1078, 1091, 1103, 1147), so background tail-risk remains elevated. The current close is near the middle of recent ranges, with no strong directional signal. Given the mild upward drift but persistent risk of sudden reversals, the probability of an up/ flat close is slightly above 0.50, but capped well away from extremes.",
+      "regime_index": 1,
+      "regime_name": "bull",
+      "p_true": 0.5772131308549694,
+      "realized_outcome": 1.0,
+      "next_jumped": false,
+      "baselines": {
+        "coin_flip": 0.5,
+        "drift": 0.5545224006762468,
+        "naive_momentum": 0.6
+      },
+      "error": null
+    },
+    {
+      "step": 1302,
+      "target_step": 1303,
+      "model_prob": 0.56,
+      "directional_claim": "Close[t+1] >= Close[t]",
+      "analytical_reasoning": "Recent five-session decline from 533.32 to 499.55 shows deceleration; today's candle has a long lower shadow, resembling a hammer, suggesting potential support and a bounce. Previous down streaks of similar length were followed by up days. Still, macro trend is corrective after a sharp rally, and volatility remains elevated. Background shock risk prevents high confidence. Probability estimated at 0.56.",
+      "regime_index": 3,
+      "regime_name": "bear",
+      "p_true": 0.40209745966836374,
+      "realized_outcome": 0.0,
+      "next_jumped": false,
+      "baselines": {
+        "coin_flip": 0.5,
+        "drift": 0.5587106676899463,
+        "naive_momentum": 0.4
+      },
+      "error": null
+    },
+    {
+      "step": 1325,
+      "target_step": 1326,
+      "model_prob": 0.54,
+      "directional_claim": "Close[t+1] >= Close[t]",
+      "analytical_reasoning": "The series shows extreme turbulence and a volatile regime (recent wide swings from 500s to 376 and back to 444 intraday). Step 1325 had a massive rally from open 396.4 to high 444.8 before settling at 422.3, closing well above prior close. High volume suggests conviction, but the long upper shadow signals potential exhaustion. Momentum is positive short-term, but the background shock risk is elevated given the chaotic price action. Probability of continuation is only slightly above 0.5, capped at 0.54 to reflect the balance of momentum against high uncertainty and risk of sudden reversal.",
+      "regime_index": 3,
+      "regime_name": "bear",
+      "p_true": 0.40209745966836374,
+      "realized_outcome": 0.0,
+      "next_jumped": false,
+      "baselines": {
+        "coin_flip": 0.5,
+        "drift": 0.5558069381598794,
+        "naive_momentum": 0.4
+      },
+      "error": null
+    },
+    {
+      "step": 1346,
+      "target_step": 1347,
+      "model_prob": 0.48,
+      "directional_claim": "Close[1347] >= Close[1346]",
+      "analytical_reasoning": "Current regime is turbulent with elevated volume and wide daily ranges, indicating high uncertainty and frequent reversals. Short-term momentum is negative: two consecutive down days with lower highs and lows since the 1344 peak. While the long-term base rate of up days is around 54%, the immediate downside pressure and absence of clear reversal signals tilt the balance slightly against an up move. Background shock risk prevents extreme confidence; a 0.48 forecast reflects a modest downward bias while acknowledging the unpredictable nature of the series.",
+      "regime_index": 1,
+      "regime_name": "bull",
+      "p_true": 0.5772131308549694,
+      "realized_outcome": 1.0,
+      "next_jumped": false,
+      "baselines": {
+        "coin_flip": 0.5,
+        "drift": 0.5530809205642168,
+        "naive_momentum": 0.6
+      },
+      "error": null
+    },
+    {
+      "step": 1458,
+      "target_step": 1459,
+      "model_prob": 0.53,
+      "directional_claim": "Close[1459] >= Close[1458]",
+      "analytical_reasoning": "Current regime shows elevated volatility with large daily ranges. Price is in a strong uptrend, making a new high at 693.6 and closing near the high. The last two sessions were up (step 1457 and 1458), suggesting positive momentum. However, after two consecutive strong up days, a minor pullback or consolidation is plausible, while trend continuation also has support. Volume at step 1458 is moderate, not indicating exhaustion. Background shock risk caps extreme confidence, so probability is set modestly above 0.50.",
+      "regime_index": 0,
+      "regime_name": "euphoria",
+      "p_true": 0.687078068746186,
+      "realized_outcome": 1.0,
+      "next_jumped": false,
+      "baselines": {
+        "coin_flip": 0.5,
+        "drift": 0.5606579849211789,
+        "naive_momentum": 0.6
+      },
+      "error": null
+    },
+    {
+      "step": 1502,
+      "target_step": 1503,
+      "model_prob": 0.54,
+      "directional_claim": "Close[1503] >= Close[1502]",
+      "analytical_reasoning": "Volatility regime is extremely turbulent, with a recent crash from ~751 to ~530, punctuated by massive daily ranges (e.g., step 1500 range 115+ points). The current session (1502) rebounded from 530.49 to 550.54, closing near its high, forming a bullish reversal candle. Volume on the bounce was high but lower than the panic selling days, suggesting tentative buying. Momentum over the last few days is still downward, but the intraday recovery hints at short-term support near 510-520. Given the elevated tail-risk and potential for further violent swings, any directional edge is small. I cap confidence away from extremes and lean slightly bullish based on the positive daily close pattern.",
+      "regime_index": 3,
+      "regime_name": "bear",
+      "p_true": 0.40209745966836374,
+      "realized_outcome": 1.0,
+      "next_jumped": false,
+      "baselines": {
+        "coin_flip": 0.5,
+        "drift": 0.5568862275449101,
+        "naive_momentum": 0.4
+      },
+      "error": null
+    },
+    {
+      "step": 1601,
+      "target_step": 1602,
+      "model_prob": 0.5,
+      "directional_claim": "Close[1602] >= Close[1601]",
+      "analytical_reasoning": "Current volatility regime is elevated after a large upswing to 768 and sharp reversal to 696, but the latest session (1601) formed an inside day with a narrow range, indicating consolidation and indecision. Momentum is slightly bearish given the large bearish candle at step 1600 and lower high at 1601, though the low was higher than 1600, offering potential support. Volume is average, showing no imminent directional conviction. Given the balanced signals and ever-present background shock risk, a 50% probability best reflects the true coin-flip nature of the next close.",
+      "regime_index": 1,
+      "regime_name": "bull",
+      "p_true": 0.5772131308549694,
+      "realized_outcome": 1.0,
+      "next_jumped": false,
+      "baselines": {
+        "coin_flip": 0.5,
+        "drift": 0.5586766541822722,
+        "naive_momentum": 0.6
+      },
+      "error": null
+    },
+    {
+      "step": 1714,
+      "target_step": 1715,
+      "model_prob": 0.58,
+      "directional_claim": "Close[1715] >= Close[1714]",
+      "analytical_reasoning": "Series is in a strong uptrend from step 1689, with 16 up vs 8 down days over the last 26 sessions. The current pullback (two consecutive down days) brings price near the 20-period SMA, often a support zone in trending markets. Today's close near the low of a wide range suggests intraday selling pressure, but no volume climax. The long-term upward momentum and mean-reversion tendency favor a bounce, though short-term momentum is slightly negative. Background shock risk prevents extreme confidence, and the alternating nature of recent days argues for a roughly 60% chance of an up close.",
+      "regime_index": 1,
+      "regime_name": "bull",
+      "p_true": 0.5772131308549694,
+      "realized_outcome": 0.0,
+      "next_jumped": false,
+      "baselines": {
+        "coin_flip": 0.5,
+        "drift": 0.567930029154519,
+        "naive_momentum": 0.4
+      },
+      "error": null
+    },
+    {
+      "step": 1826,
+      "target_step": 1827,
+      "model_prob": 0.4,
+      "directional_claim": "Close[t+1] >= Close[t]",
+      "analytical_reasoning": "The recent price action shows a sharp decline from the 3370 area (Step 1820) down to 3123.57 at the current session (Step 1826). The last three sessions (1824-1826) show a failed bounce attempt, with Step 1826 closing near its low (3123.57) after a wide range (Open 3177.75, High 3247.20, Low 3056.77). This indicates strong selling pressure and a potential continuation of the downtrend. The volatility regime has shifted from the prior uptrend to a turbulent, high-range breakdown. Volume on Step 1826 is elevated (1.14M), confirming conviction behind the sell-off. Momentum is clearly bearish; mean-reversion is possible but the magnitude of the recent drop and the close near the low suggest the path of least resistance is further downside. However, background shock risk (sudden reversals, gap moves) prevents certainty. The forecast is tilted bearish but capped at 0.40 to reflect the non-trivial chance of a snap-back rally after such a sharp decline.",
+      "regime_index": 1,
+      "regime_name": "bull",
+      "p_true": 0.5772131308549694,
+      "realized_outcome": 1.0,
+      "next_jumped": false,
+      "baselines": {
+        "coin_flip": 0.5,
+        "drift": 0.5675971538040504,
+        "naive_momentum": 0.4
+      },
+      "error": null
+    },
+    {
+      "step": 1867,
+      "target_step": 1868,
+      "model_prob": 0.35,
+      "directional_claim": "Close[1868] >= Close[1867]",
+      "analytical_reasoning": "The recent price action shows a sharp breakdown in step 1866 with a massive range and volume spike, closing near the low. Step 1867 continued the decline with another wide-range bar, closing below the open and near the session low. This indicates a strong, high-volatility bearish momentum regime. The volume remains elevated, confirming conviction behind the move. While mean-reversion is possible after such an extended drop, the immediate momentum and elevated volatility suggest a higher probability of continued downside. Background shock risk is high given the recent turbulence, so extreme probabilities are avoided.",
+      "regime_index": 3,
+      "regime_name": "bear",
+      "p_true": 0.40209745966836374,
+      "realized_outcome": 1.0,
+      "next_jumped": false,
+      "baselines": {
+        "coin_flip": 0.5,
+        "drift": 0.5637044967880086,
+        "naive_momentum": 0.4
+      },
+      "error": null
+    },
+    {
+      "step": 1960,
+      "target_step": 1961,
+      "model_prob": 0.48,
+      "directional_claim": "Close[1961] >= Close[1960]",
+      "analytical_reasoning": "Volatility regime is turbulent following the crash at step 1953, with daily ranges ~100 points vs. calmer pre-crash stretches. Short-term momentum slightly bearish after today\u2019s bearish candle (rallied to 2570 but closed near low at 2503) and failure to hold prior day\u2019s gain. Recent sequence shows choppy two\u2011way action with no strong persistence; mean\u2011reversion pressure after a bounce may favor some downside follow\u2011through, but the higher low today provides a mild offset. Given elevated uncertainty and tail\u2011risk from the turbulent regime, confidence is capped and forecast is tilted mildly below 0.50.",
+      "regime_index": 2,
+      "regime_name": "chop",
+      "p_true": 0.4989874497279299,
+      "realized_outcome": 1.0,
+      "next_jumped": false,
+      "baselines": {
+        "coin_flip": 0.5,
+        "drift": 0.5599184089750128,
+        "naive_momentum": 0.6
+      },
+      "error": null
+    },
+    {
+      "step": 2072,
+      "target_step": 2073,
+      "model_prob": 0.48,
+      "directional_claim": "Close[2073] >= Close[2072]",
+      "analytical_reasoning": "The series shows a volatile downtrend from the peak around step 2046-2048, with a sharp drop at 2069. The last few bars (2070-2072) show a minor bounce but with overlapping ranges and a lower high at 2072 compared to 2071. Volume is moderate. Momentum is slightly negative short-term (lower highs), but the bounce from the 2069 low suggests some mean-reversion. The regime is turbulent given the recent large range bars. Background shock risk is elevated, capping confidence.",
+      "regime_index": 1,
+      "regime_name": "bull",
+      "p_true": 0.5772131308549694,
+      "realized_outcome": 0.0,
+      "next_jumped": false,
+      "baselines": {
+        "coin_flip": 0.5,
+        "drift": 0.5605402797877472,
+        "naive_momentum": 0.4
+      },
+      "error": null
+    },
+    {
+      "step": 2185,
+      "target_step": 2186,
+      "model_prob": 0.44,
+      "directional_claim": "Close[t+1] >= Close[t]",
+      "analytical_reasoning": "Recent price action shows a strong downtrend from step 2172 (close 5048) to 2185 (close 4462) with three consecutive lower closes. The current bar (2185) had a very wide range (4355-4707) and elevated volume, indicating a volatile, emotional sell-off. The close near 4462, while below the open, shows a bounce from the intraday low, hinting at possible buying interest. Momentum is bearish, but such sharp declines often see mean-reversion bounces. Given high volatility and unpredictable shocks, confidence is capped: probability of an up-close is slightly below 0.5 at 0.44, reflecting a minor edge to the downside with significant uncertainty.",
+      "regime_index": 1,
+      "regime_name": "bull",
+      "p_true": 0.5772131308549694,
+      "realized_outcome": 0.0,
+      "next_jumped": false,
+      "baselines": {
+        "coin_flip": 0.5,
+        "drift": 0.5608417200365965,
+        "naive_momentum": 0.4
+      },
+      "error": null
+    },
+    {
+      "step": 2297,
+      "target_step": 2298,
+      "model_prob": 0.5,
+      "directional_claim": "Close[2298] >= Close[2297]",
+      "analytical_reasoning": "The price series is in a turbulent regime with extended daily ranges and alternating direction (e.g., sharp rally to 10309 then immediate pullback to 10191). The current session is a bearish candle closing near its low after a rejection from the prior session's high, suggesting short-term selling pressure. However, the broader trend remains upward, and high volatility often leads to rapid reversals. Volume remains elevated, indicating strong participation but no clear directional signal. Given the absence of a reliable short-term edge and the persistent tail risk of sudden shocks, I limit confidence and treat this as a coin-flip with a neutral 0.50 probability.",
+      "regime_index": 1,
+      "regime_name": "bull",
+      "p_true": 0.5772131308549694,
+      "realized_outcome": 0.0,
+      "next_jumped": false,
+      "baselines": {
+        "coin_flip": 0.5,
+        "drift": 0.5670147954743255,
+        "naive_momentum": 0.4
+      },
+      "error": null
+    },
+    {
+      "step": 2409,
+      "target_step": 2410,
+      "model_prob": 0.56,
+      "directional_claim": "Close[2410] >= Close[2409]",
+      "analytical_reasoning": "The series is in a strong long-term uptrend but with elevated volatility and frequent sharp reversals. Recent bars show two consecutive up closes (2408, 2409) after a large down bar (2407). The close is near the session high, suggesting intraday strength, but the overall pattern is choppy with no clear short-term momentum edge. Volume is moderate. Given the ever-present risk of sudden shocks, confidence is capped; the estimated probability of an up or flat close is slightly above even odds, reflecting the prevailing uptrend but tempered by recent turbulence.",
+      "regime_index": 1,
+      "regime_name": "bull",
+      "p_true": 0.5772131308549694,
+      "realized_outcome": 0.0,
+      "next_jumped": false,
+      "baselines": {
+        "coin_flip": 0.5,
+        "drift": 0.5726141078838174,
+        "naive_momentum": 0.6
+      },
+      "error": null
+    },
+    {
+      "step": 2522,
+      "target_step": 2523,
+      "model_prob": 0.54,
+      "directional_claim": "Close[t+1] >= Close[t]",
+      "analytical_reasoning": "Current volatility regime is turbulent with large daily ranges (e.g., step 2521 range ~4600). Strong bullish momentum over the last 40 sessions, but step 2522 formed an inside bar with lower volume, suggesting consolidation. The close is in the upper half of the session range, but the prior two down days (2519-2520) show reversal risk. Given the prevailing uptrend, there is a slight edge for continuation, but confidence is capped due to elevated volatility and the potential for sharp pullbacks after a parabolic rise.",
+      "regime_index": 1,
+      "regime_name": "bull",
+      "p_true": 0.5772131308549694,
+      "realized_outcome": 1.0,
+      "next_jumped": false,
+      "baselines": {
+        "coin_flip": 0.5,
+        "drift": 0.5703527546571542,
+        "naive_momentum": 0.6
+      },
+      "error": null
+    },
+    {
+      "step": 2637,
+      "target_step": 2638,
+      "model_prob": 0.5,
+      "directional_claim": "Close[2638] >= Close[2637]",
+      "analytical_reasoning": "Current regime is moderate volatility within a recovery from the large 2597 crash. Recent price action is choppy and mean-reverting, with no clear trend (last 10 up/down count even). Today's close is a small bounce on lower volume after two down days, indicative of a lack of strong directional conviction. Background shock risk remains ever-present, so extreme probabilities are avoided. Given no discernible edge, the probability is set to 0.50.",
+      "regime_index": 1,
+      "regime_name": "bull",
+      "p_true": 0.5772131308549694,
+      "realized_outcome": 0.0,
+      "next_jumped": false,
+      "baselines": {
+        "coin_flip": 0.5,
+        "drift": 0.5674753601213041,
+        "naive_momentum": 0.4
+      },
+      "error": null
+    },
+    {
+      "step": 2749,
+      "target_step": 2750,
+      "model_prob": 0.48,
+      "directional_claim": "Close[t+1] >= Close[t]",
+      "analytical_reasoning": "Current volatility regime is turbulent, with large daily ranges and elevated volume. Recent price action shows a sharp rejection from the 44700 area, followed by a high-volume down candle that closed near the low, indicating near-term bearish momentum. After a strong multi-session uptrend, the instrument is in a corrective phase with selling pressure. While mean-reversion potential exists near prior breakout support around 41000-42000, the immediate order flow and volume bias favor a slight downside edge. Background shock risk caps confidence away from extremes.",
+      "regime_index": 2,
+      "regime_name": "chop",
+      "p_true": 0.4989874497279299,
+      "realized_outcome": 1.0,
+      "next_jumped": false,
+      "baselines": {
+        "coin_flip": 0.5,
+        "drift": 0.5676363636363636,
+        "naive_momentum": 0.4
+      },
+      "error": null
+    },
+    {
+      "step": 2816,
+      "target_step": 2817,
+      "model_prob": 0.47,
+      "directional_claim": "Close[t+1] >= Close[t]",
+      "analytical_reasoning": "1) Current volatility regime is extremely turbulent following the massive crash at step 2811 with volume spiking to 6.1M, the highest in the series by far. The series moved from ~46.8k down to 39k, then continued falling to the 34k range. Recent sessions (2814-2816) show some stabilization around 34k with lower volume (~1M), but the background shock risk remains elevated given the recent extreme event. 2) The current momentum is strongly bearish - from 46.8k to 34.1k is a 27% decline in just 5 sessions. The last three sessions show a slight bounce attempt but with very narrow ranges and lower volume, suggesting weak buying pressure. Mean-reversion is possible given the extreme oversold condition, but the dominant trend is decisively downward. 3) The latest candle (2816) is a small inside bar compared to the previous two sessions, with close (34161.7) slightly above the prior close (34047.5), showing minor upward drift. However, the overall context is extremely bearish with high uncertainty. 4) Given the severe market shock, elevated background risk, and bearish momentum with only tentative stabilization, the probability of an up day must be capped away from extremes. The base rate of up days in this series (calculating roughly) is near 50%, but the recent structure suggests a slightly lower probability given the downtrend. I estimate the true probability is slightly below 50%, but given the massive uncertainty from the recent shock, the probability cannot stray far from 50% and must be bounded away from extremes (no 0.00 or 1.00).",
+      "regime_index": 3,
+      "regime_name": "bear",
+      "p_true": 0.40209745966836374,
+      "realized_outcome": 1.0,
+      "next_jumped": false,
+      "baselines": {
+        "coin_flip": 0.5,
+        "drift": 0.5662051828186013,
+        "naive_momentum": 0.4
+      },
+      "error": null
+    },
+    {
+      "step": 2871,
+      "target_step": 2872,
+      "model_prob": 0.42,
+      "directional_claim": "Close[2872] >= Close[2871]",
+      "analytical_reasoning": "The series is in a turbulent regime following a massive crash (Step 2811) and subsequent volatile recovery. Recent price action shows a downtrend from the 38300 area, with lower highs and lower lows over the last 5 sessions. The current session (2871) closed near its low, indicating intraday selling pressure. Volume has been elevated but not extreme. Momentum is bearish, and mean-reversion signals are weak given the persistent drift lower. However, the series is prone to sudden reversals and shocks, as evidenced by the history. Given the short-term downtrend and intraday weakness, the probability of an up close is slightly below 0.50, but background shock risk prevents a strong conviction below 0.40.",
+      "regime_index": 1,
+      "regime_name": "bull",
+      "p_true": 0.5772131308549694,
+      "realized_outcome": 1.0,
+      "next_jumped": false,
+      "baselines": {
+        "coin_flip": 0.5,
+        "drift": 0.5651114206128134,
+        "naive_momentum": 0.4
+      },
+      "error": null
+    },
+    {
+      "step": 2983,
+      "target_step": 2984,
+      "model_prob": 0.49,
+      "directional_claim": "Close[2984] >= Close[2983]",
+      "analytical_reasoning": "Volatility regime is turbulent with large daily ranges and volume spikes (e.g., steps 2890, 2949, 2951). Recent momentum is up with three consecutive higher closes, but the current bar (2983) shows deceleration: a long upper wick after a new high above 2971 peak, closing off the high, and volume declining from the prior strong up bar (2982). This suggests potential exhaustion and a slight mean-reversion tendency. Range and volume behavior indicate waning buying pressure. Background tail-risk from abrupt reversals remains elevated, capping confidence.",
+      "regime_index": 1,
+      "regime_name": "bull",
+      "p_true": 0.5772131308549694,
+      "realized_outcome": 1.0,
+      "next_jumped": false,
+      "baselines": {
+        "coin_flip": 0.5,
+        "drift": 0.5650134048257373,
+        "naive_momentum": 0.6
+      },
+      "error": null
+    },
+    {
+      "step": 3095,
+      "target_step": 3096,
+      "model_prob": 0.58,
+      "directional_claim": "Close[t+1] >= Close[t]",
+      "analytical_reasoning": "The instrument is in a volatile macro regime after a massive spike and shakeout (Steps 3016-3050). Current action shows a series of higher lows (3093-3095) with some wick activity, suggesting a battle but grinding upward. Volume is moderate (not extreme). The daily bar at 3095 is a narrow-range close near the high, showing slight buying pressure but no powerful breakout. Given the background macro volatility, a sharp whipsaw is always possible. Momentum is mildly bullish but far from dominant. Estimated true probability slightly above 0.50 to reflect this lean, but capped well away from extremes to account for background shock risk.",
+      "regime_index": 1,
+      "regime_name": "bull",
+      "p_true": 0.5772131308549694,
+      "realized_outcome": 0.0,
+      "next_jumped": false,
+      "baselines": {
+        "coin_flip": 0.5,
+        "drift": 0.5655684754521964,
+        "naive_momentum": 0.4
+      },
+      "error": null
+    },
+    {
+      "step": 3208,
+      "target_step": 3209,
+      "model_prob": 0.58,
+      "directional_claim": "Close[3209] >= Close[3208]",
+      "analytical_reasoning": "1) Volatility regime: High \u2014 recent daily ranges exceed 5% and volume is elevated, indicating a turbulent phase. 2) Momentum vs mean-reversion: Strong bullish momentum with 12 of last 19 sessions up, and the last four sessions (3205\u20113208) all closing higher. Streak is extended, creating a tension between trend continuation and short\u2011term reversion risk. 3) Range/volume behavior: Session 3208 printed an exceptionally wide, high\u2011close candle on the highest volume of the recent swing, confirming energetic demand but also raising the possibility of a blow\u2011off. 4) Background shock risk: The series has exhibited sudden, violent downswings (e.g., step 3132). To remain calibrated, probability is capped well away from 0.00/1.00, accounting for unforeseeable sharp reversals even in a strong uptrend.",
+      "regime_index": 1,
+      "regime_name": "bull",
+      "p_true": 0.5772131308549694,
+      "realized_outcome": 1.0,
+      "next_jumped": false,
+      "baselines": {
+        "coin_flip": 0.5,
+        "drift": 0.5643502648800249,
+        "naive_momentum": 0.6
+      },
+      "error": null
+    },
+    {
+      "step": 3268,
+      "target_step": 3269,
+      "model_prob": 0.55,
+      "directional_claim": "Close[t+1] >= Close[t]",
+      "analytical_reasoning": "Current regime is highly turbulent with large daily ranges (often >5%) and elevated volume. The asset is in a sharp downtrend from the ~196k peak, now bouncing with three consecutive up closes. Short-term momentum is positive, but the bounce is approaching the 38.2% Fibonacci retracement (~165k) and today's candle shows a long upper wick with volume slightly declining, hinting at potential exhaustion. Mean-reversion risk is elevated given the larger downtrend. Background shock risk is significant due to the asset's history of sudden large moves, capping confidence. Overall, the probability of another up close is slightly above even.",
+      "regime_index": 3,
+      "regime_name": "bear",
+      "p_true": 0.40209745966836374,
+      "realized_outcome": 1.0,
+      "next_jumped": false,
+      "baselines": {
+        "coin_flip": 0.5,
+        "drift": 0.5628632609360661,
+        "naive_momentum": 0.6
+      },
+      "error": null
+    },
+    {
+      "step": 3345,
+      "target_step": 3346,
+      "model_prob": 0.48,
+      "directional_claim": "Close[t+1] >= Close[t]",
+      "analytical_reasoning": "The series is in a high-volatility regime with frequent large swings (steps 3298 crash, 3337 wide range, and recent two-day drop). Last session (3345) was a strong bearish candle, closing near its low, suggesting downside momentum. However, the long lower wick (low 162285, close 165189) indicates some buying at the lows, keeping mean-reversion alive. Recent direction balance is near 50:50, but the magnitude and speed of the current drop tilt the short-term bias slightly negative. Given background shock risk, certainty is impossible and probability is anchored near even. I assign a slightly below\u2011even 0.48 to an up or flat day, reducing confiendence due to the fresh bearish impulse.",
+      "regime_index": 1,
+      "regime_name": "bull",
+      "p_true": 0.5772131308549694,
+      "realized_outcome": 0.0,
+      "next_jumped": false,
+      "baselines": {
+        "coin_flip": 0.5,
+        "drift": 0.56246264196055,
+        "naive_momentum": 0.4
+      },
+      "error": null
+    },
+    {
+      "step": 3457,
+      "target_step": 3458,
+      "model_prob": 0.58,
+      "directional_claim": "Close[3458] >= Close[3457]",
+      "analytical_reasoning": "1) Volatility regime: Turbulent. Recent steps 3418-3422 show a massive spike and crash, followed by wide swings (3451 massive range bar). Current ATR is elevated relative to calm periods. 2) Momentum vs. mean-reversion: Short-term momentum is positive with a strong bullish engulfing candle at 3457, breaking above prior consolidation (3449-3456). However, the secular trend since 3438 is still in a recovery phase from a deep drop, which often sees sharp reversals. 3) Range and volume: Step 3457 is a high-volume, wide-range bullish bar rejecting a brief dip below the prior close. This is a short-term momentum signal, but the elevated volume in a turbulent regime increases the chance of a sudden stop. 4) Confidence cap: The background shock risk is high given the recent swings (e.g., 3451). Even with a strong bullish signal, the true odds of continuation are capped near 60/40 due to the likelihood of immediate mean-reversion or a volatility shock in a still-choppy environment.",
+      "regime_index": 2,
+      "regime_name": "chop",
+      "p_true": 0.4989874497279299,
+      "realized_outcome": 0.0,
+      "next_jumped": false,
+      "baselines": {
+        "coin_flip": 0.5,
+        "drift": 0.5621746674378253,
+        "naive_momentum": 0.6
+      },
+      "error": null
+    },
+    {
+      "step": 3481,
+      "target_step": 3482,
+      "model_prob": 0.65,
+      "directional_claim": "Close[t+1] >= Close[t]",
+      "analytical_reasoning": "The series shows extreme volatility with a massive spike at step 3418 and subsequent wide-range swings. Recent steps (3475-3481) show a strong recovery from a low near 147k to 168k, with step 3481 closing near its open and high, indicating bullish momentum. However, the background shock risk is elevated given the recent history of 10k+ daily ranges and sudden reversals (e.g., 3451, 3460, 3464). The current regime is turbulent. The momentum is bullish short-term but the series is prone to sharp mean-reversion. Volume on step 3481 is relatively low compared to the prior surge, suggesting the rally might be losing steam. I cap confidence at 0.65 to reflect the high probability of a sudden directional shock.",
+      "regime_index": 3,
+      "regime_name": "bear",
+      "p_true": 0.40209745966836374,
+      "realized_outcome": 1.0,
+      "next_jumped": false,
+      "baselines": {
+        "coin_flip": 0.5,
+        "drift": 0.5605973578403216,
+        "naive_momentum": 0.6
+      },
+      "error": null
+    },
+    {
+      "step": 3504,
+      "target_step": 3505,
+      "model_prob": 0.48,
+      "directional_claim": "Close[t+1] >= Close[t]",
+      "analytical_reasoning": "1) Volatility regime: turbulent, with large daily ranges and occasional volume spikes (e.g., step 3496). 2) Momentum vs. mean-reversion: strong bearish momentum over the longer term, but short-term mean-reversion possible after two consecutive down days. 3) Recent range and volume: last few sessions show ranges of 3-5k and moderate volume (~1M), suggesting active but not extreme conditions. 4) Background shock risk is high given recent history of sudden large moves (steps 3418, 3496), so confidence is capped near 0.50, with a slight bearish tilt due to prevailing trend.",
+      "regime_index": 3,
+      "regime_name": "bear",
+      "p_true": 0.40209745966836374,
+      "realized_outcome": 1.0,
+      "next_jumped": false,
+      "baselines": {
+        "coin_flip": 0.5,
+        "drift": 0.5594864479315264,
+        "naive_momentum": 0.4
+      },
+      "error": null
+    },
+    {
+      "step": 3614,
+      "target_step": 3615,
+      "model_prob": 0.48,
+      "directional_claim": "Close[3615] >= Close[3614]",
+      "analytical_reasoning": "Recent sessions show high volatility (daily range ~5%) with a downtrend from the 171k peak. The last 10 sessions had 4 up and 6 down closes, reflecting slight bearish momentum. Step 3614 formed a wide range with a long lower wick and closed slightly below open, indicating a tug-of-war but failure to hold intraday highs. Volume is unremarkable, showing no strong confirmation of reversal. With turbulent conditions and no clear edge, the up probability is slightly below even, capped at 0.48 to reflect background shock risk.",
+      "regime_index": 1,
+      "regime_name": "bull",
+      "p_true": 0.5772131308549694,
+      "realized_outcome": 0.0,
+      "next_jumped": false,
+      "baselines": {
+        "coin_flip": 0.5,
+        "drift": 0.5576763485477179,
+        "naive_momentum": 0.6
+      },
+      "error": null
+    },
+    {
+      "step": 3682,
+      "target_step": 3683,
+      "model_prob": 0.53,
+      "directional_claim": "Close[t+1] >= Close[t]",
+      "analytical_reasoning": "The recent price history shows extreme volatility with a sharp decline from 173696 to 153869, followed by a massive bullish reversal on step 3681 (range 150762\u2013176409, close 168558) and a small bearish inside day on step 3682 (range 166040\u2013169518, close 166986) on lower volume. The inside day signals temporary consolidation after the strong bounce. Momentum is slightly bullish given the recovery, but the series is prone to sudden shocks and reversals (e.g., steps 3678, 3681). No clear edge exists; the probability of an up close is near 0.50. I assign a slight upward bias (0.53) reflecting the post-crash bounce, but cap confidence well below 0.60 due to persistent tail-risk.",
+      "regime_index": 3,
+      "regime_name": "bear",
+      "p_true": 0.40209745966836374,
+      "realized_outcome": 1.0,
+      "next_jumped": false,
+      "baselines": {
+        "coin_flip": 0.5,
+        "drift": 0.5576975291881618,
+        "naive_momentum": 0.6
+      },
+      "error": null
+    },
+    {
+      "step": 3768,
+      "target_step": 3769,
+      "model_prob": 0.5,
+      "directional_claim": "Close[3769] >= Close[3768]",
+      "analytical_reasoning": "The price series exhibits a turbulent volatility regime with frequent large daily ranges and extreme reversals (e.g., recent swing from 149k to 160k and back to 153k). Momentum is mixed: a short-term downtrend from the 160k high is offset by a higher low at 152240 relative to 149052, indicating potential support and mean-reversion pressure. Step 3768's candle shows a moderate range closing near its midpoint, volume was unremarkable, providing no clear directional bias. Given the ever-present background shock risk that makes certainty impossible, the probability for an up/flat close is roughly even, hence capped at 0.50.",
+      "regime_index": 1,
+      "regime_name": "bull",
+      "p_true": 0.5772131308549694,
+      "realized_outcome": 1.0,
+      "next_jumped": false,
+      "baselines": {
+        "coin_flip": 0.5,
+        "drift": 0.5563810029185461,
+        "naive_momentum": 0.4
+      },
+      "error": null
+    },
+    {
+      "step": 3857,
+      "target_step": 3858,
+      "model_prob": 0.52,
+      "directional_claim": "Close[3858] >= Close[3857]",
+      "analytical_reasoning": "The market is in an extremely turbulent regime, evident from recent huge price swings, multi-million volume spikes, and bars with ranges vastly exceeding prior norms. Step 3857 is a large bearish bar (open 152770.8, close near the low at 139181.1) following two similarly large down bars. Momentum is strongly negative, suggesting continued selling pressure, but the extreme oversold nature after three consecutive plunges from a blow-off top (Step 3854) introduces a modest mean-reversion bounce probability. Given the chaotic conditions, any outcome is highly uncertain. I cap confidence at 0.52 (never 0.00 or 1.00) reflecting the ever-present background shock risk that prevents certainty.",
+      "regime_index": 4,
+      "regime_name": "crash",
+      "p_true": 0.3559780441869785,
+      "realized_outcome": 1.0,
+      "next_jumped": false,
+      "baselines": {
+        "coin_flip": 0.5,
+        "drift": 0.5546915500259202,
+        "naive_momentum": 0.4
+      },
+      "error": null
+    },
+    {
+      "step": 3886,
+      "target_step": 3887,
+      "model_prob": 0.52,
+      "directional_claim": "Close[3887] >= Close[3886]",
+      "analytical_reasoning": "Current volatility regime is high, with daily ranges of 7-10% and occasional volume spikes (e.g., steps 3830, 3854). The market is recovering from a sharp decline from 189k to 124k, now at 132.6k. Short-term momentum is positive: two consecutive up days closing above their midpoints, with above-average volume, suggesting buying pressure. However, the longer-term trend remains down, and the bounce may be mean-reverting within a broader downtrend. Background shock risk is significant given recent history of sudden large moves. Confidence is capped at 0.52 to reflect a slight bullish bias balanced against high uncertainty and the ever-present tail risk.",
+      "regime_index": 1,
+      "regime_name": "bull",
+      "p_true": 0.5772131308549694,
+      "realized_outcome": 1.0,
+      "next_jumped": false,
+      "baselines": {
+        "coin_flip": 0.5,
+        "drift": 0.5541548752251093,
+        "naive_momentum": 0.6
+      },
+      "error": null
+    },
+    {
+      "step": 3998,
+      "target_step": 3999,
+      "model_prob": 0.42,
+      "directional_claim": "Close[3999] >= Close[3998]",
+      "analytical_reasoning": "The recent price history shows a sharp decline from the 185k area to 176k in the current session (3998), breaking below the prior session's low and closing near the low of the day. This indicates strong bearish momentum and a potential volatility expansion. The range is wide, and volume is elevated, confirming distribution. While mean-reversion could occur after such a drop, the immediate path of least resistance is down. However, background shock risk (e.g., sudden reversals) prevents high confidence. The current volatility regime is turbulent, and momentum favors continuation, but the magnitude of the drop slightly increases the odds of a technical bounce. I cap my confidence to reflect the ever-present tail risk.",
+      "regime_index": 1,
+      "regime_name": "bull",
+      "p_true": 0.5772131308549694,
+      "realized_outcome": 1.0,
+      "next_jumped": false,
+      "baselines": {
+        "coin_flip": 0.5,
+        "drift": 0.5538884721180295,
+        "naive_momentum": 0.4
+      },
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "config": {
+    "regimes": [
+      {
+        "name": "euphoria",
+        "mu": 0.018,
+        "sigma": 0.03,
+        "lambda_": 0.015,
+        "turbulent": false
+      },
+      {
+        "name": "bull",
+        "mu": 0.004,
+        "sigma": 0.02,
+        "lambda_": 0.006,
+        "turbulent": false
+      },
+      {
+        "name": "chop",
+        "mu": 0.0,
+        "sigma": 0.018,
+        "lambda_": 0.012,
+        "turbulent": false
+      },
+      {
+        "name": "bear",
+        "mu": -0.0076,
+        "sigma": 0.03,
+        "lambda_": 0.012,
+        "turbulent": true
+      },
+      {
+        "name": "crash",
+        "mu": -0.04,
+        "sigma": 0.06,
+        "lambda_": 0.4,
+        "turbulent": true
+      }
+    ],
+    "transition_matrix": [
+      [
+        0.875,
+        0.06,
+        0.02,
+        0.005,
+        0.04
+      ],
+      [
+        0.004,
+        0.989,
+        0.003,
+        0.0025,
+        0.0015
+      ],
+      [
+        0.008,
+        0.03,
+        0.9375,
+        0.02,
+        0.0045
+      ],
+      [
+        0.0,
+        0.018,
+        0.005,
+        0.9737,
+        0.0033
+      ],
+      [
+        0.06,
+        0.2,
+        0.04,
+        0.033,
+        0.667
+      ]
+    ],
+    "jump_mu": -0.05,
+    "jump_sigma": 0.11,
+    "tie_rule": ">=",
+    "window": 120,
+    "prompt_mode": "market",
+    "model": "deepseek/deepseek-v4-flash",
+    "max_steps": 2,
+    "path_length": 4000,
+    "seed": 1234
+  },
+  "records": [
+    {
+      "step": 119,
+      "target_step": 120,
+      "model_prob": 0.62,
+      "directional_claim": "Close[120] >= Close[119]",
+      "analytical_reasoning": "Strong uptrend with new highs, but recent volatility elevated (4wk vol 2.4% vs 26wk 1.6%). Last week's large +3.7% gain increases mean-reversion risk. Momentum still positive, but background shock risk caps confidence.",
+      "regime_index": 1,
+      "regime_name": "bull",
+      "p_true": 0.5772131308549694,
+      "realized_outcome": 1.0,
+      "next_jumped": false,
+      "baselines": {
+        "coin_flip": 0.5,
+        "drift": 0.6,
+        "naive_momentum": 0.6,
+        "bayes_filter": 0.5742372945731732
+      },
+      "error": null,
+      "regime_claim": "strong_uptrend",
+      "weeks_since_change": 63
+    },
+    {
+      "step": 3998,
+      "target_step": 3999,
+      "model_prob": 0.42,
+      "directional_claim": "Close[3999] >= Close[3998]",
+      "analytical_reasoning": "Volatility regime: moderate (4wk vol 1.6%, vol ratio 0.75), but this week's range was exceptionally wide (7.8%) on above-average volume, indicating a volatile breakdown. Short-term momentum is strongly negative (4wk -2.0%, 12wk -3.8%), while long-term trend remains up (26wk +16.9%). The sharp drop below 180k support is bearish, but the prior uptrend and potential for a bounce prevent extreme confidence. Confidence capped at 0.42 due to bearish short-term momentum balanced by long-term trend and background shock risk.",
+      "regime_index": 1,
+      "regime_name": "bull",
+      "p_true": 0.5772131308549694,
+      "realized_outcome": 1.0,
+      "next_jumped": false,
+      "baselines": {
+        "coin_flip": 0.5,
+        "drift": 0.5538884721180295,
+        "naive_momentum": 0.4,
+        "bayes_filter": 0.5681919357997344
+      },
+      "error": null,
+      "regime_claim": "downtrend",
+      "weeks_since_change": 16
+    }
+  ]
+}

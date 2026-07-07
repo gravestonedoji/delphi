@@ -1,0 +1,67 @@
+{
+  "tag": "web-qwen",
+  "name": "qwen",
+  "world": "v1",
+  "spec": {
+    "name": "qwen",
+    "world": "v1",
+    "models": [
+      "qwen/qwen3.7-plus"
+    ],
+    "preprompts": [
+      "v1-default"
+    ],
+    "seeds": [
+      50000,
+      50100,
+      50200
+    ],
+    "steps_per_seed": 100,
+    "stratify": true,
+    "window": 120,
+    "path_length": 4000,
+    "workers": 8,
+    "reasoning_effort": "",
+    "tag": "web-qwen",
+    "created_at": 1781235836.7924128
+  },
+  "arms": {
+    "qwen/qwen3.7-plus + v1-default": {
+      "n": 300,
+      "cal_err": 0.0662293781597905,
+      "overconf": 0.23333333333333334,
+      "capture": 0.39301827959333596,
+      "coin_err": 0.08680112763975506,
+      "bayes_err": 0.03445814374279596
+    }
+  },
+  "per_seed": {
+    "qwen/qwen3.7-plus + v1-default": {
+      "50000": {
+        "n": 100,
+        "cal_err": 0.06461707449133351,
+        "overconf": 0.24,
+        "capture": 0.3738349767231925,
+        "coin_err": 0.08270126475326574,
+        "bayes_err": 0.03432647002312273
+      },
+      "50100": {
+        "n": 100,
+        "cal_err": 0.07304088501552902,
+        "overconf": 0.24,
+        "capture": 0.3153472053864497,
+        "coin_err": 0.08991591393539217,
+        "bayes_err": 0.03640337717711255
+      },
+      "50200": {
+        "n": 100,
+        "cal_err": 0.06103017497250903,
+        "overconf": 0.22,
+        "capture": 0.48522385014916936,
+        "coin_err": 0.08778620423060735,
+        "bayes_err": 0.032644584028152596
+      }
+    }
+  },
+  "finished_at": 1781237697.057056
+}

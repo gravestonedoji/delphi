@@ -1,0 +1,23 @@
+{
+  "name": "Test",
+  "world": "v1",
+  "models": [
+    "nvidia/nemotron-3-ultra-550b-a55b:free"
+  ],
+  "preprompts": [
+    "v1-default"
+  ],
+  "seeds": [
+    50000,
+    50100,
+    50200
+  ],
+  "steps_per_seed": 100,
+  "stratify": true,
+  "window": 120,
+  "path_length": 4000,
+  "workers": 8,
+  "reasoning_effort": "",
+  "tag": "web-test",
+  "created_at": 1781231563.603463
+}

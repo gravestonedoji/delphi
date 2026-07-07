@@ -1,0 +1,6 @@
+## LESSONS FROM YOUR PRIOR SESSIONS (apply these now)
+1. Trust trend persistence in bull/euphoria regimes; do not fade strong moves.
+2. In crash regimes, recognize that true probability of up is low; avoid overconfident bounce calls.
+3. Calibrate confidence to regime: use higher probabilities in trending regimes and stay near 0.50 in choppy/crash unless clear signals emerge.
+4. When volatility is extreme, the true edge rarely strays far from 0.5; large confidence is usually unearned.
+Confidence policy: I will set probabilities closer to 0.50 in choppy/crash regimes and raise them above 0.60 only when trend strength is unambiguous, avoiding the 0.80 overconfidence seen in step 887.

@@ -1,0 +1,23 @@
+{
+  "name": "qwen",
+  "world": "v1",
+  "models": [
+    "qwen/qwen3.7-plus"
+  ],
+  "preprompts": [
+    "v1-default"
+  ],
+  "seeds": [
+    50000,
+    50100,
+    50200
+  ],
+  "steps_per_seed": 100,
+  "stratify": true,
+  "window": 120,
+  "path_length": 4000,
+  "workers": 8,
+  "reasoning_effort": "",
+  "tag": "web-qwen",
+  "created_at": 1781235836.7924128
+}

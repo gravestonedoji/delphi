@@ -1,0 +1,30 @@
+[
+  {
+    "model": "anthropic/claude-haiku-4.5",
+    "n": 300,
+    "cal_err": 0.06578914255079772,
+    "overconf": 0.3466666666666667,
+    "capture": 0.40902047220517973
+  },
+  {
+    "model": "moonshotai/kimi-k2-0905",
+    "n": 300,
+    "cal_err": 0.0741094870495279,
+    "overconf": 0.5166666666666667,
+    "capture": 0.23043481223999382
+  },
+  {
+    "model": "deepseek/deepseek-v3.2",
+    "n": 300,
+    "cal_err": 0.07901954282323047,
+    "overconf": 0.41,
+    "capture": 0.12504668186313628
+  },
+  {
+    "model": "deepseek/deepseek-v4-flash",
+    "n": 300,
+    "cal_err": 0.08337737501166126,
+    "overconf": 0.5866666666666667,
+    "capture": 0.03151133155315613
+  }
+]

@@ -1,0 +1,6 @@
+## LESSONS FROM YOUR PRIOR SESSIONS (apply these now)
+1. Weight the longer-term trend (last 50+ candles) far more heavily than the last 3-5 sessions; only accept a regime change after a clear structural break with high volume.
+2. In turbulent volatility, anchor to the prevailing regime's base rate instead of reacting to each large swing; do not increase edge beyond +-0.1 unless trend strength is overwhelming.
+3. Never take extreme directional bets (p < 0.40 or p > 0.60) in choppy or borderline conditions; reserve strong confidence for high-conviction, well-confirmed trends.
+4. After a sharp counter-trend move, demand at least two confirming candles before declaring a reversal.
+Confidence policy: I will cap my probability estimate within ±0.1 of the perceived regime base rate and default to the long-term trend direction, only widening the edge after multiple confirming signals of a regime break.

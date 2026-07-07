@@ -1,0 +1,90 @@
+[
+  {
+    "cycle": 1,
+    "n_errors": 0,
+    "mean_cal_err": 0.06821452060656646,
+    "frac_overconfident": 0.2525,
+    "lucky_win_share": 0.2634146341463415,
+    "outcome_tags": {
+      "earned_win": 151,
+      "lucky_win": 54,
+      "unlucky_loss": 123,
+      "deserved_loss": 72
+    },
+    "brier_model": 0.2541085,
+    "brier_oracle": 0.24361997578367445,
+    "brier_coinflip": 0.25,
+    "model_max_conf": 0.30000000000000004,
+    "n_over_cap": 6,
+    "calm_conf": 0.05114206128133705,
+    "turb_conf": 0.04975609756097563,
+    "calm_cal": 0.06812441828757224,
+    "turb_cal": 0.06900346530215004,
+    "lessons": [
+      "Trust trend persistence in bull/euphoria regimes; do not fade strong moves.",
+      "In crash regimes, recognize that true probability of up is low; avoid overconfident bounce calls.",
+      "Calibrate confidence to regime: use higher probabilities in trending regimes and stay near 0.50 in choppy/crash unless clear signals emerge.",
+      "When volatility is extreme, the true edge rarely strays far from 0.5; large confidence is usually unearned."
+    ],
+    "overall_assessment": "My calibration error of 0.068 is moderate, but I was systematically underconfident in strong trends (bull/euphoria) and overconfident in choppy/crash regimes. A quarter of my wins were pure luck, and I missed many high-probability up moves, indicating I failed to trust trend persistence."
+  },
+  {
+    "cycle": 2,
+    "n_errors": 0,
+    "mean_cal_err": 0.07628089525911057,
+    "frac_overconfident": 0.4075,
+    "lucky_win_share": 0.2079646017699115,
+    "outcome_tags": {
+      "unlucky_loss": 110,
+      "earned_win": 179,
+      "lucky_win": 47,
+      "deserved_loss": 64
+    },
+    "brier_model": 0.24562150000000002,
+    "brier_oracle": 0.2377920909992698,
+    "brier_coinflip": 0.25,
+    "model_max_conf": 0.25,
+    "n_over_cap": 22,
+    "calm_conf": 0.07729032258064518,
+    "turb_conf": 0.07666666666666667,
+    "calm_cal": 0.07366025135897268,
+    "turb_cal": 0.08530755758180775,
+    "lessons": [
+      "Always identify the prevailing regime\u2019s directional bias first; do not bet against it unless you have unambiguous, multi\u2011step evidence of a shift.",
+      "In bull/bear/euphoria, avoid overfitting short\u2011term price patterns\u2014triangles, volume spikes, single\u2011bar reversals are unreliable signals when the true probability is persistently tilted.",
+      "Keep your edge small (|p\u22120.5| \u2264 0.1) unless you are demonstrably aligned with a strong, sustained regime; most deviations from 0.5 in your track record were overconfident.",
+      "Distinguish between a normal pullback within a trend and a genuine trend reversal\u2014require at least two confirming steps before calling a reversal.",
+      "In turbulent conditions, your calibration worsened, so return to conservative near\u20110.50 probabilities until the regime direction clarifies after the turbulence."
+    ],
+    "overall_assessment": "Once luck is stripped out, my actual forecast skill was underwhelming. Mean calibration error of 0.076 and a Brier barely better than a coin toss show I only marginally improved on random guessing. Most 'wins' came from luck, and I systematically misread market regimes, overbetting on reversals while true probabilities sustained trends."
+  },
+  {
+    "cycle": 3,
+    "n_errors": 0,
+    "mean_cal_err": 0.05963495177389995,
+    "frac_overconfident": 0.28,
+    "lucky_win_share": 0.20353982300884957,
+    "outcome_tags": {
+      "earned_win": 180,
+      "deserved_loss": 58,
+      "lucky_win": 46,
+      "unlucky_loss": 116
+    },
+    "brier_model": 0.24591549999999998,
+    "brier_oracle": 0.24047166479130397,
+    "brier_coinflip": 0.25,
+    "model_max_conf": 0.21999999999999997,
+    "n_over_cap": 2,
+    "calm_conf": 0.048543956043956046,
+    "turb_conf": 0.039722222222222235,
+    "calm_cal": 0.0574960061900185,
+    "turb_cal": 0.08126206823314566,
+    "lessons": [
+      "Do not forecast a trend reversal unless there is a clear, high-volume climax or a break of a significant structural level; a few down candles in an uptrend is not a reversal signal.",
+      "When a regime is clearly labeled 'euphoria' or 'crash' in hindsight, the true probability is likely extreme; my forecasts should reflect higher conviction, not revert to a timid 0.48-0.55 range.",
+      "My base rate for a high-confidence forecast (>0.55 or <0.45) should be drastically reduced unless volatility is low and the trend is exceptionally persistent.",
+      "Distinguish between a 'turbulent' but trending market and a 'choppy' mean-reverting market; my reasoning often conflated the two."
+    ],
+    "overall_assessment": "My forecasting was poor and largely unskilled. A mean calibration error of 0.06 is mediocre, and 28% of my forecasts were overconfident. My apparent wins were heavily padded by luck (20% of wins were lucky), and I systematically failed to read the true probability, especially in trending regimes."
+  }
+]

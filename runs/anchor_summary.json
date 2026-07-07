@@ -1,0 +1,64 @@
+{
+  "args": {
+    "model": "deepseek/deepseek-v4-flash",
+    "seeds": 3,
+    "steps": 100,
+    "workers": 12,
+    "base_seed": 40000,
+    "lag": 2,
+    "shrink": 0.85,
+    "noise": 0.03
+  },
+  "arms": {
+    "blind": {
+      "n": 300,
+      "cal_err": 0.08407979501155079,
+      "overconf": 0.5833333333333334,
+      "capture": -0.024459565950610725,
+      "coin_err": 0.08303164929083508,
+      "bayes_err": 0.04017946937757955
+    },
+    "informed": {
+      "n": 300,
+      "cal_err": 0.06492859609305998,
+      "overconf": 0.31666666666666665,
+      "capture": 0.42245349558460277,
+      "coin_err": 0.08303164929083508,
+      "bayes_err": 0.04017946937757955
+    },
+    "consensus itself": {
+      "n": 300,
+      "cal_err": 0.06391875116728048,
+      "overconf": 0.14666666666666667,
+      "capture": 0.4460192728174928
+    }
+  },
+  "mean_abs_dist_to_consensus": {
+    "blind": 0.09010599361356651,
+    "informed": 0.044369435372651665
+  },
+  "echo_test": {
+    "blind": {
+      "n": 92,
+      "cal_err": 0.09055211717874137
+    },
+    "informed": {
+      "n": 92,
+      "cal_err": 0.09654222449092273
+    }
+  },
+  "paired_deltas": [
+    {
+      "seed": 40000,
+      "delta_cal_err": 0.009844639133355454
+    },
+    {
+      "seed": 40100,
+      "delta_cal_err": 0.033909139611821
+    },
+    {
+      "seed": 40200,
+      "delta_cal_err": 0.013699818010295933
+    }
+  ]
+}
